@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+
+<pre>
+    🟢 Bab 3 — Utility Classes
+    🧠 Apa Itu Utility Classes?
+
+    Utility class itu adalah:
+
+    Class kecil dengan 1 fungsi spesifik.
+
+    Contoh:
+
+    mt-3
+    text-center
+    bg-dark
+    shadow
+    d-flex
+
+
+    Masing-masing cuma melakukan 1 hal kecil.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 Kenapa Bootstrap Punya Utility Classes?
+
+    Karena Bootstrap punya filosofi:
+
+    “Jangan bikin CSS sendiri kalau bisa pakai class siap pakai.”
+
+    Bayangin tanpa utility class…
+
+    Kalau mau kasih margin atas 20px, kamu harus bikin:
+
+    .custom-margin {
+    margin-top: 20px;
+    }
+
+
+    Tapi dengan Bootstrap cukup:
+
+    &lt;div class="mt-3">
+
+
+    Selesai.
+
+    Lebih cepat.
+    Lebih rapi.
+    Lebih konsisten.
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 Cara Kerja Utility Classes
+
+    Formatnya biasanya seperti ini:
+
+    property-size
+
+
+    Contoh:
+
+    m-3
+    p-4
+    text-center
+    fw-bold
+    bg-primary
+
+
+    Bootstrap sudah menyiapkan sistem angka dan warna.
+
+    Kamu tinggal pakai.
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 Kenapa Ini Powerful?
+
+    Karena kamu bisa membangun layout TANPA menulis CSS sama sekali.
+
+    Contoh:
+
+    &lt;div class="p-4 bg-dark text-white rounded shadow">
+    Halo Dunia
+    &lt;/div>
+
+
+    Itu sudah:
+
+    Ada padding
+
+    Background gelap
+
+    Text putih
+
+    Sudut rounded
+
+    Ada bayangan
+
+    Tanpa file CSS tambahan.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Konsep Penting Utility Classes
+    1️⃣ Atomic Style
+
+    Satu class = satu fungsi kecil.
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ Composable
+
+    Bisa digabung-gabung.
+
+    Contoh:
+
+    p-3 mt-2 bg-light border rounded
+
+
+    Semua bisa digabung dalam satu element.
+
+    
+    
+    
+    
+    
+    
+    
+    3️⃣ Responsive
+
+    Bisa dikontrol dengan breakpoint:
+
+    mt-2 mt-md-5
+    d-none d-md-block
+
+
+    Artinya:
+
+    Mobile beda
+
+    Desktop beda
+
+    
+    
+    
+    
+    
+    
+    
+    🔴 Kapan Pakai Utility?
+
+    Gunakan utility kalau:
+
+    ✅ Styling cepat
+    ✅ Layout sederhana
+    ✅ Prototype cepat
+    ✅ Landing page
+    ✅ Dashboard
+
+    Kalau project sangat kompleks & custom design?
+    Biasanya tetap campur dengan CSS sendiri.
+
+    
+    
+    
+    
+    
+    
+    
+    🟠 Perbedaan Grid vs Utility
+
+    Grid = sistem layout besar (struktur)
+
+    Utility = styling kecil (detail)
+
+    Grid:
+
+    container → row → col
+
+
+    Utility:
+
+    margin, padding, warna, text, shadow, flex, display
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Mindset yang Harus Kamu Punya
+
+    Kalau dulu kamu berpikir:
+
+    “Aku harus bikin CSS dulu…”
+
+    Sekarang ubah jadi:
+
+    “Bootstrap sudah punya class-nya belum ya?”
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kenapa Ini Penting Untuk Kamu?
+
+    Karena sebagai developer:
+
+    Kamu bisa bikin UI 5x lebih cepat
+
+    Tidak perlu nulis CSS panjang
+
+    Konsisten
+
+    Responsive langsung jadi
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Gambaran Besar Bab 3 Nanti
+
+    Kita akan bahas:
+
+    Spacing → margin & padding
+
+    Text → font, alignment, weight
+
+    Background → warna
+
+    Border → garis & radius
+
+    Shadow → bayangan
+
+    Display → show/hide element
+
+    Flex → kontrol posisi super fleksibel
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    👉 Spacing (m, p, mt, mb, ms, me, dll)
+
+    Ini adalah sistem untuk mengatur jarak.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 1️⃣ Konsep Dasar Spacing
+
+    Ada 2 jenis jarak:
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 Margin (m)
+
+    Jarak di luar elemen.
+
+    Bayangin kotak…
+    Margin itu jarak antara kotak dengan elemen lain.
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 Padding (p)
+
+    Jarak di dalam elemen.
+
+    Bayangin kotak…
+    Padding itu jarak antara isi dengan dinding kotaknya.
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 2️⃣ Struktur Penulisan Class
+
+    Format umumnya:
+
+    {property}{side}-{size}
+
+
+    Contoh:
+
+    mt-3
+    p-4
+    mb-2
+    mx-5
+
+
+    Kita bedah satu-satu 👇
+
+    🔵 3️⃣ Property (Jenis Jarak)
+    Singkatan	Artinya
+    m	margin
+    p	padding
+    
+    
+    
+    
+    
+    
+    
+    🟢 4️⃣ Side (Arah Jarak)
+    Singkatan	Artinya
+    t	top (atas)
+    b	bottom (bawah)
+    s	start (kiri di LTR)
+    e	end (kanan di LTR)
+    x	kiri + kanan
+    y	atas + bawah
+    (kosong)	semua sisi
+
+    Contoh:
+
+    mt-3 → margin top
+    mb-2 → margin bottom
+    ms-4 → margin kiri
+    me-4 → margin kanan
+    mx-3 → kiri & kanan
+    my-5 → atas & bawah
+    m-2  → semua sisi
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 5️⃣ Size (Skala Angka)
+
+    Bootstrap pakai skala:
+
+    0 sampai 5
+
+
+    Artinya kira-kira:
+
+    Class	Nilai
+    0	0
+    1	kecil
+    2	agak kecil
+    3	sedang
+    4	besar
+    5	sangat besar
+
+    Secara default (Bootstrap 5):
+
+    1 = 0.25rem
+    2 = 0.5rem
+    3 = 1rem
+    4 = 1.5rem
+    5 = 3rem
+
+
+    Tapi kamu nggak perlu hafal angka rem-nya.
+    Cukup pahami: makin besar angka → makin besar jaraknya.
+
+    
+    
+    
+    
+    
+    
+    
+    🔴 Contoh Nyata
+    &LT;div class="p-4 bg-light">
+    &LT;h1 class="mb-3">Judul&LT;/h1>
+    &LT;p class="mb-4">Paragraf pertama&LT;/p>
+    &LT;button class="mt-2">Klik Saya&LT;/button>
+    &LT;/div>
+
+
+    Artinya:
+
+    Container punya padding besar
+
+    Judul ada jarak bawah
+
+    Paragraf ada jarak bawah lebih besar
+
+    Button ada jarak atas
+
+    Semua tanpa CSS tambahan 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 6️⃣ Responsive Spacing
+
+    Bisa dikombinasikan dengan breakpoint.
+
+    Contoh:
+
+    mt-2 mt-md-5
+
+
+    Artinya:
+
+    Mobile → margin kecil
+
+    Desktop → margin besar
+
+    Contoh real:
+
+    &LT;div class="p-2 p-md-5">
+
+
+    Mobile padding kecil
+    Desktop padding besar
+
+    Responsive otomatis.
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 7️⃣ Margin Auto (Untuk Center)
+
+    Ada class khusus:
+
+    mx-auto
+
+
+    Ini sering dipakai untuk center element horizontal.
+
+    Contoh:
+
+    &LT;div class="col-6 mx-auto">
+
+
+    Kolom akan berada di tengah.
+
+    Ini sering banget dipakai untuk:
+
+    Card
+
+    Form
+
+    Container kecil
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 8️⃣ Negative Margin (Advanced)
+
+    Bootstrap juga punya:
+
+    mt-n1
+
+
+    Tapi ini biasanya jarang dipakai di Bootstrap 5 karena sudah dikurangi penggunaannya.
+
+    Biasanya hanya untuk layout khusus.
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 Kesalahan Umum Pemula
+
+    ❌ Campur margin manual + spacing utility
+    ❌ Pakai terlalu banyak angka besar sampai layout jadi aneh
+    ❌ Tidak konsisten (kadang pakai mt-3, kadang style manual)
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Pola Profesional
+
+    Biasanya developer pakai:
+
+    Section → py-5
+
+    Card → p-4
+
+    Antar elemen → mb-3
+
+    Form field → mb-3
+
+    Center card → mx-auto
+
+    Kalau kamu lihat template profesional, hampir semuanya pakai pola ini.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Ringkasan Cepat
+
+    Formula:
+
+    m atau p + arah + angka
+
+
+    Contoh paling sering:
+
+    mt-3
+    mb-4
+    p-4
+    px-3
+    py-5
+    mx-auto
+</pre>
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    👉 Text Utilities (text-center, fw-bold, dll)
+
+    Ini semua tentang mengatur teks tanpa nulis CSS.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Text Utilities Penting?
+
+    Karena hampir semua UI berisi teks:
+
+    Judul
+
+    Paragraf
+
+    Label form
+
+    Tombol
+
+    Navigasi
+
+    Card
+
+    Kalau teks nggak diatur dengan benar → UI kelihatan berantakan.
+
+    Bootstrap sudah siapkan semuanya 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 1️⃣ Text Alignment (Posisi Teks)
+
+    Untuk mengatur posisi teks:
+
+    text-start
+    text-center
+    text-end
+
+
+    Contoh:
+
+    &lt;h1 class="text-center">Judul Tengah&lt;/h1>
+
+
+    Hasilnya → teks ada di tengah.
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Responsive Alignment
+
+    Bisa digabung breakpoint:
+
+    &lt;p class="text-start text-md-center">
+
+
+    Artinya:
+
+    Mobile → rata kiri
+
+    Desktop → rata tengah
+
+    Ini sering dipakai di landing page.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 2️⃣ Font Weight (Ketebalan)
+
+    Untuk mengatur tebal tipis huruf:
+
+    fw-bold
+    fw-semibold
+    fw-normal
+    fw-light
+
+
+    Contoh:
+
+    &lt;p class="fw-bold">Teks Tebal&lt;/p>
+
+
+    Biasanya dipakai untuk:
+
+    Judul → fw-bold
+
+    Subtitle → fw-semibold
+
+    Deskripsi → fw-light
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 3️⃣ Font Style
+
+    Untuk gaya huruf:
+
+    fst-italic
+    fst-normal
+
+
+    Contoh:
+
+    &lt;p class="fst-italic">Teks miring&lt;/p>
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 4️⃣ Text Transform (Huruf Besar Kecil)
+
+    Untuk mengubah kapitalisasi:
+
+    text-uppercase
+    text-lowercase
+    text-capitalize
+
+
+    Contoh:
+
+    &lt;p class="text-uppercase">halo dunia&lt;/p>
+
+
+    Hasil:
+
+    HALO DUNIA
+
+
+    Tanpa ubah isi HTML.
+
+    
+    
+    
+    
+    
+    
+    
+    🔴 5️⃣ Text Color
+
+    Bootstrap punya sistem warna bawaan:
+
+    text-primary
+    text-secondary
+    text-success
+    text-danger
+    text-warning
+    text-info
+    text-dark
+    text-muted
+    text-white
+
+
+    Contoh:
+
+    &lt;p class="text-danger">Error terjadi&lt;/p>
+
+
+    Langsung merah 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    🟠 6️⃣ Line Height
+
+    Untuk mengatur tinggi baris:
+
+    lh-1
+    lh-sm
+    lh-base
+    lh-lg
+
+
+    Dipakai kalau teks terlalu rapat atau terlalu renggang.
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 7️⃣ Text Decoration
+
+    Untuk garis bawah atau hapus garis:
+
+    text-decoration-none
+    text-decoration-underline
+    text-decoration-line-through
+
+
+    Contoh:
+
+    &lt;a href="#" class="text-decoration-none">
+
+
+    Link jadi tanpa underline.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 8️⃣ Text Wrapping & Overflow
+
+    Untuk kontrol teks panjang:
+
+    text-wrap
+    text-nowrap
+    text-truncate
+
+
+    Contoh:
+
+    &lt;p class="text-truncate">
+
+
+    Kalau teks kepanjangan → jadi “...”
+
+    Sering dipakai di card produk atau tabel.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Contoh Kombinasi Nyata
+    &lt;div class="text-center">
+    &lt;h1 class="fw-bold text-primary mb-3">
+        Selamat Datang
+    &lt;/h1>
+    &lt;p class="text-muted lh-lg">
+        Ini adalah contoh landing page.
+    &lt;/p>
+    &lt;/div>
+
+
+    Tanpa CSS tambahan.
+    Sudah rapi, profesional, dan konsisten.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Pola Profesional Umum
+
+    Biasanya developer pakai pola seperti ini:
+
+    Section title:
+
+    text-center fw-bold mb-4
+
+
+    Subtitle:
+
+    text-muted
+
+
+    Button text:
+
+    fw-semibold
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Perbandingan Dulu vs Sekarang
+
+    Dulu:
+
+    .title {
+    font-weight: bold;
+    text-align: center;
+    }
+
+
+    Sekarang:
+
+    &lt;h1 class="fw-bold text-center">
+
+
+    Lebih cepat.
+    Lebih bersih.
+    Lebih konsisten.
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Kesalahan Umum Pemula
+
+    ❌ Pakai inline style (style="text-align:center")
+    ❌ Campur class Bootstrap + CSS custom tanpa alasan
+    ❌ Terlalu banyak warna berbeda
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Ringkasan Text Utilities
+
+    Yang paling sering dipakai:
+
+    text-center
+    fw-bold
+    text-muted
+    text-uppercase
+    text-danger
+    text-truncate
+
+
+    Kalau kamu sudah paham ini, UI kamu langsung naik level.
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

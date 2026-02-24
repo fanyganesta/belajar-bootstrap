@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+
+<pre>
+    SETUP BOOTSTRAP
+
+
+
+
+    🧠 Apa Itu “Setup Bootstrap” Sebenarnya?
+
+    Setup Bootstrap bukan cuma:
+
+    “Tempel link CSS lalu selesai”
+
+    Tapi secara konsep, setup itu berarti:
+
+    ✅ Menghubungkan file Bootstrap ke project
+
+    ✅ Memastikan CSS dan JS-nya aktif
+
+    ✅ Memastikan dependency-nya benar
+
+    ✅ Memastikan tidak konflik dengan CSS lain
+
+    ✅ Siap untuk dikustomisasi
+
+    Jadi setup = memastikan Bootstrap menjadi bagian dari arsitektur project kamu.
+
+   
+   
+   
+   
+   
+   
+   
+    🏗 Struktur Dasar Bootstrap
+
+    Bootstrap itu terdiri dari:
+
+    1️⃣ CSS Framework
+
+    Untuk:
+
+    Grid system
+
+    Utility classes
+
+    Component styling
+
+    File utamanya:
+
+    bootstrap.min.css
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ JavaScript Bundle
+
+    Untuk:
+
+    Modal
+
+    Dropdown
+
+    Collapse
+
+    Tooltip
+
+    Toast
+
+    Carousel
+
+    File utamanya:
+
+    bootstrap.bundle.min.js
+
+
+    ⚠ Penting:
+    Versi bundle sudah include Popper (untuk dropdown & tooltip).
+
+    
+    
+    
+    
+    
+    
+    
+    🔍 Bootstrap Bekerja Bagaimana?
+
+    Bootstrap bekerja dengan:
+
+    Class-based styling
+    Contoh:
+
+    &lt;button class="btn btn-primary">Klik</button>
+
+
+    Mobile-first responsive system
+    Semua desain default = mobile dulu
+
+    12-column grid system
+
+    Utility-first hybrid approach
+    (Mirip Tailwind tapi masih punya component)
+
+    🧩 Versi Bootstrap yang Perlu Kamu Tahu
+
+    Sekarang versi stabil terbaru adalah:
+
+    
+    
+    
+    
+    
+    
+    
+    👉 Bootstrap v5
+
+    Perbedaan penting dari v4:
+
+    ❌ Tidak butuh jQuery lagi
+
+    ✅ Pure vanilla JS
+
+    ✅ Lebih ringan
+
+    ✅ Lebih modern
+
+    Kalau kamu pakai Laravel modern → pakai Bootstrap 5.
+
+    
+    
+    
+    
+    
+    
+    
+    🏛 Struktur Setup Secara Arsitektur
+
+    Ketika kita setup Bootstrap, ada 3 model:
+
+    🟢 Model 1 — External Link (CDN)
+
+    Bootstrap diambil dari internet.
+
+    Arsitektur:
+
+    Project
+    └── HTML
+        └── Link ke server Bootstrap
+
+
+    Cepat, praktis, tapi tidak bisa custom banyak.
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 Model 2 — Local File
+
+    Download Bootstrap → simpan di project.
+
+    Arsitektur:
+
+    Project
+    └── assets/
+        ├── css/bootstrap.min.css
+        └── js/bootstrap.bundle.min.js
+
+
+    Lebih fleksibel.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 Model 3 — NPM + Build System (Advanced)
+
+    Bootstrap di-install sebagai package.
+
+    Arsitektur:
+
+    node_modules/
+    resources/
+    vite.config.js
+
+
+    Ini untuk:
+
+    Custom theme
+
+    Production build
+
+    Tree shaking
+
+    Performance optimization
+
+    Biasanya dipakai di Laravel modern.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Sebelum Setup, Tanyakan Ini
+
+    Sebagai developer (apalagi kamu yang biasa Laravel), kamu harus tentukan:
+
+    Apakah project ini quick landing page?
+
+    Atau project production?
+
+    Apakah perlu custom color?
+
+    Apakah perlu optimasi size?
+
+    Apakah project akan berkembang besar?
+
+    Karena cara setup berbeda tergantung tujuan.
+
+    
+    
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum Saat Setup
+
+    Lupa include JS → Modal tidak jalan
+
+    Include CSS dua kali → Bentrok
+
+    Salah urutan file
+
+    Override CSS tanpa paham specificity
+
+    Campur Bootstrap dengan framework lain tanpa kontrol
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Mindset Penting
+
+    Bootstrap itu bukan template.
+
+    Bootstrap itu:
+
+    Sistem layout + utility + component framework
+
+    Kalau kamu paham setup-nya, kamu tidak akan pernah bingung lagi kenapa sesuatu tidak jalan.
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    🟢 Setup Bootstrap via CDN (Cara Paling Simpel)
+
+    Bayangin gini…
+
+    CDN itu seperti kamu minjem Bootstrap dari server orang lain lewat internet, jadi kamu nggak perlu download apa-apa.
+
+    Kita cuma tempel link → Bootstrap langsung aktif.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Apa Itu CDN?
+
+    CDN = Content Delivery Network
+
+    Artinya:
+    File Bootstrap disimpan di server global.
+    Website kamu tinggal “minta” file itu lewat link.
+
+    Contohnya Bootstrap disediakan resmi oleh:
+
+    👉 Bootstrap
+
+    
+    
+    
+    
+    
+    
+    
+    🏗 Langkah Setup Bootstrap via CDN
+    1️⃣ Buat File HTML Dulu
+
+    Misalnya:
+
+    index.html
+
+
+    Isi dasar HTML seperti ini:
+
+    &lt;!DOCTYPE html>
+    &lt;html>
+    &lt;head>
+        &lt;title>Belajar Bootstrap&lt;/title>
+    &lt;/head>
+    &lt;body>
+
+    &lt;/body>
+    &lt;/html>
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ Masukkan Link CSS Bootstrap
+
+    Tambahkan ini di dalam &lt;head>:
+
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    Sekarang file kamu jadi:
+
+    &lt;!DOCTYPE html>
+    &lt;html>
+    &lt;head>
+        &lt;title>Belajar Bootstrap&lt;/title>
+
+        &lt;!-- Bootstrap CSS -->
+        &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    &lt;/head>
+    &lt;body>
+
+    &lt;/body>
+    &lt;/html>
+
+
+    ✅ Sampai sini Bootstrap CSS sudah aktif.
+
+    
+    
+    
+    
+    
+    
+    
+    3️⃣ Masukkan Bootstrap JS (WAJIB untuk fitur interaktif)
+
+    Tambahkan sebelum &lt;/body>:
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">&lt;/script>
+
+
+    Jadi lengkapnya:
+
+    &lt;!DOCTYPE html>
+    &lt;html>
+    &lt;head>
+        &lt;title>Belajar Bootstrap&lt;/title>
+
+        &lt;!-- Bootstrap CSS -->
+        &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    &lt;/head>
+    &lt;body>
+
+        &lt;h1>Hello Bootstrap&lt;/h1>
+
+        &lt;!-- Bootstrap JS -->
+        &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">&lt;/script>
+
+    &lt;/body>
+    &lt;/html>
+
+
+    Selesai 🎉
+
+    
+    
+    
+    
+    
+    
+    
+    🧪 Cara Test Apakah Bootstrap Sudah Berhasil
+
+    Coba tambahkan ini di dalam &lt;body>:
+
+    &lt;button class="btn btn-primary">Klik Saya</button>
+
+
+    Kalau tombolnya jadi biru dan keren, berarti Bootstrap berhasil.
+
+    Kalau masih tombol biasa → berarti link salah.
+
+    
+    
+    
+    
+    
+    
+    
+    🧩 Kenapa Harus Tambah JS Juga?
+
+    Kalau kamu cuma pakai CSS:
+
+    ✔ Button jalan
+    ✔ Grid jalan
+    ✔ Card jalan
+
+    Tapi kalau kamu pakai:
+
+    Modal
+
+    Dropdown
+
+    Collapse
+
+    Tooltip
+
+    Itu butuh JS.
+
+    Makanya kita pakai:
+
+    bootstrap.bundle.min.js
+
+
+    Karena versi bundle sudah include Popper.
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 Kelebihan Setup CDN
+
+    ✅ Sangat mudah
+    ✅ Tidak perlu install apa-apa
+    ✅ Cocok untuk latihan
+    ✅ Cocok untuk landing page kecil
+
+    
+    
+    
+    
+    
+    
+    
+    🔴 Kekurangan Setup CDN
+
+    ❌ Harus ada internet
+    ❌ Tidak bisa custom warna default
+    ❌ Tidak bisa hapus komponen yang tidak dipakai
+    ❌ Kurang optimal untuk project besar
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kapan Harus Pakai CDN?
+
+    Pakai CDN kalau:
+
+    Lagi belajar
+
+    Bikin prototype cepat
+
+    Bikin landing page sederhana
+
+    Bikin demo
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Mini Challenge Buat Kamu
+
+    Coba sekarang:
+
+    Buat container
+
+    Buat row
+
+    Buat 3 kolom
+
+    Isi masing-masing dengan card
+
+    Kalau kamu mau, kirim hasilnya ke sini.
+    Nanti kita bedah bareng 🔥
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    🔵 Install Bootstrap via NPM (Versi Developer)
+
+    Kalau CDN itu “minjem dari internet”,
+    maka NPM itu artinya:
+
+    Bootstrap kita install langsung ke dalam project kita.
+
+    Jadi file-nya ada di project, bukan minjem dari luar.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Apa Itu NPM?
+
+    NPM = Node Package Manager
+
+    Dia adalah “toko paket” untuk JavaScript.
+
+    Kalau kamu pernah pakai:
+
+    Laravel + Vite
+
+    npm install
+
+    node_modules
+
+    Berarti kamu sudah pernah pakai NPM.
+
+    
+    
+    
+    
+    
+    
+    
+    🏗 Kenapa Developer Lebih Suka NPM?
+
+    Karena:
+
+    ✅ Bisa custom warna
+    ✅ Bisa custom font
+    ✅ Bisa hapus fitur yang tidak dipakai
+    ✅ Bisa optimasi size
+    ✅ Cocok untuk project production
+
+    Kalau kamu mau jadi fullstack serius → ini penting.
+
+    
+    
+    
+    
+    
+    
+    
+    📦 Konsep Besar Install via NPM
+
+    Strukturnya kira-kira seperti ini:
+
+    project/
+    ├── node_modules/
+    ├── package.json
+    ├── resources/
+    ├── vite.config.js
+
+
+    Ketika kita install Bootstrap, dia akan masuk ke:
+
+    node_modules/bootstrap/
+
+    
+    
+    
+    
+    
+    
+    
+    🚀 Langkah Install Bootstrap via NPM
+
+    Pastikan di project kamu sudah ada:
+
+    package.json
+
+
+    Kalau belum, jalankan dulu:
+
+    npm init -y
+
+    
+    
+    
+    
+    
+    
+    
+    1️⃣ Install Bootstrap
+
+    Di terminal, jalankan:
+
+    npm install bootstrap
+
+
+    Kalau berhasil, nanti muncul folder:
+
+    node_modules/bootstrap/
+
+
+    Selesai 🎉
+    Bootstrap sudah ada di project kamu.
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ Import Bootstrap ke File CSS atau JS
+
+    Sekarang Bootstrap sudah terinstall,
+    tapi belum aktif.
+
+    Kita harus import.
+
+    Misalnya kamu pakai Vite.
+
+    Buka file:
+
+    resources/css/app.css
+
+
+    Tambahkan:
+
+    @import "bootstrap/dist/css/bootstrap.min.css";
+
+
+    Kalau kamu mau import JS juga, buka:
+
+    resources/js/app.js
+
+
+    Tambahkan:
+
+    import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
+    
+    
+    
+    
+    
+    
+    
+    3️⃣ Jalankan Build
+
+    Jalankan:
+
+    npm run dev
+
+
+    Kalau berhasil, Bootstrap sudah aktif 🎉
+
+    🧪 Cara Test
+
+    Coba di HTML / Blade tambahkan:
+
+    &lt;button class="btn btn-success">Tes NPM</button>
+
+
+    Kalau tombolnya hijau dan keren → berhasil.
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 Bedanya Dengan CDN
+    CDN	NPM
+    Ambil dari internet	Install ke project
+    Tidak bisa custom banyak	Bisa custom
+    Cocok belajar	Cocok production
+    Cepat	Lebih profesional
+    
+    
+    
+    
+    
+    
+    
+    🧠 Mindset Penting
+
+    Kalau kamu pakai:
+
+    Laravel modern
+
+    Vite
+
+    Multi-tenant system
+
+    Project besar
+
+    Gunakan NPM.
+
+    Kalau cuma bikin landing page cepat → CDN cukup.
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Kenapa Ini Penting Buat Kamu?
+
+    Karena kamu:
+
+    Sudah biasa Laravel
+
+    Suka sistem rapi
+
+    Suka arsitektur jelas
+
+    NPM itu cocok dengan mindset kamu yang analitis.
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    🧠 Pertama Kita Luruskan Dulu
+
+    Kalau kamu:
+
+    ❌ Tidak pakai Vite
+
+    ❌ Tidak pakai Laravel Mix
+
+    ❌ Tidak pakai bundler
+
+    Tapi pakai HTML / PHP biasa (native),
+
+    Lalu kamu install Bootstrap pakai:
+
+    npm install bootstrap
+
+
+    Maka itu tetap namanya:
+
+    ✅ Install via NPM (local dependency setup)
+
+    Bedanya cuma:
+
+    Kamu tidak punya sistem build (Vite)
+
+    Jadi kamu harus load file manual dari node_modules
+
+    
+    
+    
+    
+    
+    
+    
+    🏗 Jadi Setup-nya Bagaimana Kalau Native?
+
+    Ada 2 cara:
+
+    🟢 CARA 1 — Install via NPM + Panggil File Manual
+    1️⃣ Install dulu
+    npm init -y
+    npm install bootstrap
+
+
+    Sekarang Bootstrap ada di:
+
+    node_modules/bootstrap/
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ Panggil CSS dari node_modules
+
+    Misalnya di HTML:
+
+    &lt;link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+
+    Dan JS:
+
+    &lt;script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js">&lt;/script>
+
+
+    Selesai.
+
+    
+    
+    
+    
+    
+    
+    
+    ❗ Tapi Ada Masalah…
+
+    Folder node_modules itu:
+
+    Besar
+
+    Tidak boleh diupload ke hosting
+
+    Tidak untuk production
+
+    Jadi cara ini hanya untuk lokal development.
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 CARA 2 — Install via NPM → Copy ke Folder Assets (Lebih Rapi)
+
+    Biasanya developer native pakai cara ini.
+
+    1️⃣ Install via NPM
+    npm install bootstrap
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ Copy File Bootstrap ke Folder Assets
+
+    Misalnya buat folder:
+
+    assets/
+    ├── css/
+    └── js/
+
+
+    Copy dari:
+
+    node_modules/bootstrap/dist/css/bootstrap.min.css
+
+
+    Ke:
+
+    assets/css/bootstrap.min.css
+
+
+    Dan:
+
+    node_modules/bootstrap/dist/js/bootstrap.bundle.min.js
+
+
+    Ke:
+
+    assets/js/bootstrap.bundle.min.js
+
+    
+    
+    
+    
+    
+    
+    
+    3️⃣ Panggil dari HTML
+    &lt;link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+    &lt;script src="assets/js/bootstrap.bundle.min.js">&lt;/script>
+
+
+    Nah ini lebih proper untuk native project.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Jadi Ini Namanya Apa?
+
+    Kalau kita klasifikasikan:
+
+    Cara	Nama Setup
+    Pakai CDN	Remote Setup
+    Download Manual dari website	Local Static Setup
+    Install pakai NPM	Local Dependency Setup
+    Install + Vite	Bundler Setup
+
+    Kalau kamu native + npm + copy manual
+    itu tetap termasuk:
+
+    Install via NPM (tanpa bundler)
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Lalu Apa Itu Vite Sebenarnya?
+
+    Vite itu:
+
+    Tool untuk compile dan build file CSS/JS
+
+    Dia membantu:
+
+    Gabungkan file
+
+    Minify
+
+    Optimize
+
+    Auto reload
+
+    Compile Sass
+
+    Kalau tidak pakai Vite, berarti kamu:
+
+    Tidak pakai sistem build
+
+    Tidak pakai auto compile
+
+    Semua manual
+
+    Dan itu tidak salah 👍
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Kapan Native Tanpa Vite Sudah Cukup?
+
+    Cukup kalau:
+
+    Website kecil
+
+    Company profile
+
+    Landing page
+
+    Tidak custom Bootstrap
+
+    Tidak pakai Sass
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kapan Harus Pakai Vite?
+
+    Kalau:
+
+    Mau custom warna Bootstrap
+
+    Mau pakai Sass
+
+    Mau production optimasi
+
+    Mau project skala besar
+
+    Mau arsitektur modern
+
+    
+    
+    
+    
+    
+    
+    
+    🏁 Kesimpulan Simpel
+
+    Kalau kamu awam:
+
+    Mulai dari:
+
+    1️⃣ CDN
+    2️⃣ Download manual
+    3️⃣ Baru belajar NPM
+    4️⃣ Terakhir baru Vite
+
+    Belajar bertahap.
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    🟣 Integrasi Bootstrap dengan Laravel (Vite / Mix)
+
+    Tenang… kita pelan-pelan.
+    Aku jelasin dari gambaran besar dulu ya 👇
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Konsep Besarnya Dulu
+
+    Laravel modern itu tidak langsung membaca file dari node_modules.
+
+    Kenapa?
+
+    Karena Laravel pakai build system untuk:
+
+    Menggabungkan file
+
+    Mengoptimalkan ukuran
+
+    Compile Sass
+
+    Auto reload saat coding
+
+    Build system yang dipakai:
+
+    Laravel 9+ → pakai 👉 Vite
+
+    Laravel 8 ke bawah → pakai 👉 Laravel Mix
+
+    Jadi kita bahas dua-duanya ya.
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 BAGIAN 1 — Laravel + Vite (Laravel 9, 10, 11)
+
+    Kalau kamu install Laravel baru, otomatis sudah ada:
+
+    vite.config.js
+    resources/css/app.css
+    resources/js/app.js
+
+    
+    
+    
+    
+    
+    
+    
+    🔹 Step 1 — Install Bootstrap
+
+    Di folder project Laravel, jalankan:
+
+    npm install bootstrap
+
+
+    Selesai. Bootstrap masuk ke:
+
+    node_modules/bootstrap/
+
+    
+    
+    
+    
+    
+    
+    
+    🔹 Step 2 — Import Bootstrap CSS
+
+    Buka file:
+
+    resources/css/app.css
+
+
+    Tambahkan:
+
+    @import "bootstrap/dist/css/bootstrap.min.css";
+
+    
+    
+    
+    
+    
+    
+    
+    🔹 Step 3 — Import Bootstrap JS
+
+    Buka:
+
+    resources/js/app.js
+
+
+    Tambahkan:
+
+    import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
+    
+    
+    
+    
+    
+    
+    
+    🔹 Step 4 — Pastikan Blade Pakai Vite
+
+    Buka layout utama kamu (misalnya layouts/app.blade.php)
+
+    Pastikan ada ini:
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+
+    Kalau tidak ada → tambahkan di &lt;head>.
+
+    
+    
+    
+    
+    
+    
+    
+        🔹 Step 5 — Jalankan Vite
+
+    Di terminal:
+
+    npm run dev
+
+
+    Sekarang Bootstrap sudah aktif 🎉
+
+    
+    
+    
+    
+    
+    
+    
+    🧪 Test
+
+    Di Blade:
+
+    &lt;button class="btn btn-primary">Laravel Bootstrap&lt;/button>
+
+
+    Kalau muncul tombol biru keren → berhasil.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 BAGIAN 2 — Laravel + Mix (Laravel Lama)
+
+    Kalau project lama, ada file:
+
+    webpack.mix.js
+
+
+    Itu artinya pakai 👉 Laravel Mix
+
+    🔹 Step 1 — Install Bootstrap
+    npm install bootstrap
+
+    🔹 Step 2 — Import di resources
+
+    Buka:
+
+    resources/sass/app.scss
+
+
+    Tambahkan:
+
+    @import "~bootstrap/scss/bootstrap";
+
+
+    Kalau belum ada file sass → buat dulu.
+
+    🔹 Step 3 — Import JS
+
+    Di:
+
+    resources/js/app.js
+
+
+    Tambahkan:
+
+    require('bootstrap');
+
+    🔹 Step 4 — Compile
+    npm run dev
+
+
+    Selesai 🎉
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Perbedaan Vite vs Mix (Sederhana)
+    Vite	Mix
+    Lebih cepat	Lebih berat
+    Modern	Lama
+    Default Laravel sekarang	Laravel lama
+    Lebih simple config	Banyak config
+
+    Kalau kamu pakai Laravel terbaru → pasti pakai Vite.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Mana yang Harus Kamu Pakai?
+
+    Karena kamu:
+
+    Lagi belajar serius
+
+    Suka struktur rapi
+
+    Punya rencana multi-tenant system
+
+    Sudah main Laravel modern
+
+    Maka jawabannya:
+
+    Pakai Laravel + Vite + Bootstrap via NPM
+
+    Itu setup paling sehat.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Ringkasan Besar Bab 2
+
+    Setup Bootstrap ada 4 level:
+
+    1️⃣ CDN (belajar cepat)
+    2️⃣ Download manual
+    3️⃣ NPM tanpa bundler
+    4️⃣ NPM + Vite (Laravel modern)
+
+    Sekarang kamu sudah ngerti semuanya 🔥
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

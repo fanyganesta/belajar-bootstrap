@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+
+<pre>
+    🧠 Apa Itu Grid System?
+
+    Bayangin gini bro…
+
+    Website itu sebenarnya cuma:
+
+    Susunan kotak-kotak yang diatur rapi.
+
+    Header = kotak
+    Sidebar = kotak
+    Content = kotak
+    Footer = kotak
+
+    Bootstrap membantu kita menyusun kotak-kotak itu dengan sistem yang rapi dan responsif.
+
+    Itulah yang disebut:
+
+    Grid System
+
+    
+    
+    
+    
+    
+    
+    🏗 Kenapa Grid System Penting?
+
+    Tanpa grid, kamu akan:
+
+    Pakai banyak CSS manual
+
+    Pusing atur lebar
+
+    Ribet bikin responsive
+
+    Layout sering berantakan
+
+    Dengan Grid:
+
+    Layout otomatis rapi
+
+    Responsive gampang
+
+    Tidak perlu hitung pixel manual
+
+    Struktur konsisten
+
+    
+    
+    
+    
+    
+    
+    🧩 Konsep Besar Grid Bootstrap
+
+    Bootstrap grid punya 3 lapisan utama:
+
+    1️⃣ Container
+    2️⃣ Row
+    3️⃣ Column
+
+    Strukturnya selalu seperti ini:
+
+    &lt;div class="container">
+        &lt;div class="row">
+            &lt;div class="col">
+                Konten
+            &lt;/div>
+        &lt;/div>
+    &lt;/div>
+
+
+    Urutannya tidak boleh kebalik.
+
+    Container → Row → Col
+    Bukan sebaliknya.
+
+    
+    
+    
+    
+    
+    
+    🧠 Cara Kerja Grid Secara Sederhana
+
+    Bootstrap membagi layar menjadi:
+
+    12 bagian horizontal
+
+    Setiap baris (row) punya 12 slot.
+
+    Kamu tinggal bilang:
+
+    Mau pakai 6 slot?
+
+    Mau pakai 4 slot?
+
+    Mau pakai 3 slot?
+
+    Bootstrap yang atur lebarnya.
+
+    
+    
+    
+    
+    
+    
+    📱 Grid Itu Responsive
+
+    Ini yang bikin Bootstrap powerful.
+
+    Artinya:
+
+    Layout bisa berubah sesuai ukuran layar.
+
+    Misalnya:
+
+    Di HP → 1 kolom
+
+    Di Tablet → 2 kolom
+
+    Di Laptop → 3 kolom
+
+    Tanpa kamu hitung manual.
+
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa 12 Kolom?
+
+    Karena 12 mudah dibagi:
+
+    12 / 2 = 6
+
+    12 / 3 = 4
+
+    12 / 4 = 3
+
+    12 / 6 = 2
+
+    Jadi fleksibel banget.
+
+    
+    
+    
+    
+    
+    
+    🎯 Analogi Biar Lebih Kebayang
+
+    Bayangin kamu punya:
+
+    Satu meja panjang dibagi jadi 12 kotak kecil.
+
+    Kalau kamu ambil:
+
+    6 kotak → setengah meja
+
+    4 kotak → sepertiga meja
+
+    3 kotak → seperempat meja
+
+    Begitu cara kerja grid.
+
+    
+    
+    
+    
+    
+    
+    🔥 Grid = Sistem Layout Modern
+
+    Bootstrap grid dibangun di atas:
+
+    Flexbox
+
+    Jadi sebenarnya kamu sedang pakai teknologi CSS modern,
+    tapi lewat shortcut Bootstrap.
+
+    
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Pemula
+
+    Biasanya orang:
+
+    Langsung pakai col tanpa container
+
+    Row di dalam row tanpa col
+
+    Jumlah col lebih dari 12
+
+    Tidak paham mobile first
+
+    Makanya kita bahas pelan-pelan dulu.
+
+    
+    
+    
+    
+    
+    
+    🧠 Mindset Penting Sebelum Masuk Sub Materi
+
+    Grid itu bukan cuma:
+
+    “Bagi kolom”
+
+    Tapi cara berpikir layout.
+
+    Setiap kali kamu lihat desain website, tanyakan:
+
+    Ini dibagi berapa kolom?
+
+    Sidebar berapa?
+
+    Content berapa?
+
+    Kalau di HP jadi apa?
+
+    Kalau kamu mulai mikir seperti itu → kamu naik level.
+</pre>
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    🅰 Container vs Container-fluid
+
+    Ini adalah fondasi paling luar dari Grid System.
+
+    Kalau Grid itu bangunan,
+    maka Container itu adalah tanahnya.
+
+    
+    
+    
+    
+    
+    🧠 Apa Itu Container?
+
+    Container adalah:
+
+    Pembungkus utama layout kamu.
+
+    Semua grid HARUS ada di dalam container.
+
+    Struktur dasarnya selalu seperti ini:
+
+    &lt;div class="container">
+        &lt;div class="row">
+            &lt;div class="col">
+                Isi
+            &lt;/div>
+        &lt;/div>
+    &lt;/div>
+
+
+    Tanpa container → layout bisa berantakan.
+
+    
+    
+    
+    
+    
+    🟢 1️⃣ .container (Lebar Terbatas & Tengah)
+
+    Kalau kamu pakai:
+
+    &lt;div class="container">
+
+
+    Artinya:
+
+    Lebar layout tidak full layar
+
+    Otomatis ada jarak kiri dan kanan
+
+    Konten berada di tengah
+
+    Lebarnya berubah sesuai ukuran layar
+
+    Contoh gampangnya:
+
+    Bayangin kamu bikin website company profile.
+    Biasanya kontennya tidak mentok ke pinggir layar kan?
+
+    Nah itu pakai .container.
+
+    
+    
+    
+    
+    
+    📏 Cara Kerja .container
+
+    Bootstrap sudah atur lebar maksimalnya berdasarkan ukuran layar.
+
+    Misalnya:
+
+    Di laptop → maksimal sekitar 1140px
+
+    Di layar besar → bisa 1320px
+
+    Di HP → full karena layar kecil
+
+    Jadi dia fleksibel tapi tetap punya batas.
+
+    
+    
+    
+    
+    
+    🔵 2️⃣ .container-fluid (Full Lebar)
+
+    Kalau kamu pakai:
+
+    &lt;div class="container-fluid">
+
+
+    Artinya:
+
+    Layout kamu full 100% lebar layar.
+
+    Konten bisa sampai ke ujung kiri dan kanan.
+
+    Biasanya dipakai untuk:
+
+    Banner
+
+    Hero section
+
+    Background warna full
+
+    Dashboard admin
+
+    Layout yang memang ingin full width
+
+    
+    
+    
+    
+    
+    🎯 Perbandingan Visual Sederhana
+
+    Bayangin layar kamu seperti ini:
+
+    |--------------------------------|
+    |                                |
+    |     .container (tengah)        |
+    |                                |
+    |--------------------------------|
+
+
+    Sedangkan .container-fluid:
+
+    |--------------------------------|
+    | .container-fluid (full width)  |
+    |--------------------------------|
+
+    
+    
+    
+    
+    
+    🧠 Kapan Pakai Yang Mana?
+    Pakai .container kalau:
+
+    ✅ Website formal
+    ✅ Company profile
+    ✅ Blog
+    ✅ Landing page biasa
+    ✅ Mau tampilan rapi & terpusat
+
+    Pakai .container-fluid kalau:
+
+    ✅ Dashboard admin
+    ✅ Layout full modern
+    ✅ Section dengan background full
+    ✅ Mau desain edge-to-edge
+
+    
+    
+    
+    
+    
+    🔥 Contoh Praktik
+
+    Coba ini:
+
+    &lt;div class="container bg-primary text-white">
+        Ini container biasa
+    &lt;/div>
+
+    &lt;div class="container-fluid bg-danger text-white">
+        Ini container fluid
+    &lt;/div>
+
+
+    Kamu akan lihat:
+    
+
+    Biru → tidak full
+
+    Merah → full sampai pinggir
+
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum Pemula
+
+    Taruh .row langsung tanpa container
+
+    Container di dalam container tanpa alasan
+
+    Campur container dan container-fluid sembarangan
+
+    Tidak sadar kalau container punya padding bawaan
+
+    
+    
+    
+    
+    
+    🧠 Mindset Layout Profesional
+
+    Biasanya layout modern seperti ini:
+
+    &lt;header class="container-fluid">Banner&lt;/header>
+
+    &lt;section class="container">Content&lt;/section>
+
+    &lt;footer class="container">Footer&lt;/footer>
+
+
+    Kenapa?
+
+    Header full width
+
+    Content tetap rapi
+
+    Footer tetap sejajar dengan content
+
+    Itu pola yang sering dipakai.
+
+    
+    
+    
+    
+    
+    🏁 Kesimpulan Singkat
+    Class	Lebar
+    container	Terbatas & Tengah
+    container-fluid	Full layar
+
+    Container = Pembungkus utama layout.
+    Tanpa container → Grid tidak ideal.
+</pre>
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    🅱 Row (Pembagi Baris)
+
+    Kalau tadi:
+
+    Container = tanahnya
+
+    Sekarang Row = lantainya
+
+    Row itu adalah:
+
+    Baris tempat kolom-kolom akan disusun.
+
+    
+    
+    
+    
+    
+    🧠 Apa Itu .row?
+
+    .row adalah pembungkus untuk kolom.
+
+    Strukturnya selalu:
+
+    &lt;div class="container">
+        &lt;div class="row">
+            &lt;div class="col">Isi&lt;/div>
+        &lt;/div>
+    &lt;/div>
+
+
+    Urutannya tidak boleh salah:
+
+    ❌ container → col → row
+    ❌ row → container → col
+
+    Harus:
+
+    ✅ container → row → col
+
+    🏗 Kenapa Harus Ada Row?
+
+    Karena:
+
+    Row mengatur sistem 12 kolom
+
+    Row mengaktifkan Flexbox
+
+    Row mengatur jarak antar kolom (gutter)
+
+    Tanpa row → col tidak bekerja dengan benar.
+
+    
+    
+    
+    
+    
+    🎯 Cara Kerja Row Secara Sederhana
+
+    Bayangin kamu punya satu lantai kosong.
+
+    Row itu seperti:
+
+    Garis horizontal tempat kamu mau menyusun beberapa kotak.
+
+    Setiap row bisa punya banyak kolom.
+
+    Misalnya:
+
+    &lt;div class="row">
+        &lt;div class="col">Kolom 1&lt;/div>
+        &lt;div class="col">Kolom 2&lt;/div>
+        &lt;div class="col">Kolom 3&lt;/div>
+    &lt;/div>
+
+
+    Maka hasilnya:
+    3 kolom dalam 1 baris.
+
+    
+    
+    
+    
+    
+    🧩 Row = Flexbox
+
+    Secara teknis, .row itu:
+
+    display: flex;
+    flex-wrap: wrap;
+
+
+    Artinya:
+
+    Kolom disusun horizontal
+
+    Kalau kepenuhan → turun ke bawah otomatis
+
+    Jadi sebenarnya kamu pakai Flexbox tanpa sadar 😄
+
+    
+    
+    
+    
+    
+    🧠 Satu Row Bisa Punya Banyak Kolom
+
+    Contoh:
+
+    &lt;div class="row">
+        &lt;div class="col-6">Setengah&lt;/div>
+        &lt;div class="col-6">Setengah&lt;/div>
+    &lt;/div>
+
+
+    Itu 1 row dibagi 2 kolom.
+
+    Kalau kamu buat:
+
+    &lt;div class="row">
+        &lt;div class="col-4">1&lt;/div>
+        &lt;div class="col-4">2&lt;/div>
+        &lt;div class="col-4">3&lt;/div>
+    &lt;/div>
+
+
+    Itu 1 row dibagi 3 kolom.
+
+    
+    
+    
+    
+    
+    🔥 Row Itu Horizontal
+
+    Kalau kamu mau baris baru?
+
+    Buat row baru.
+
+    Contoh:
+
+    &lt;div class="container">
+
+        &lt;div class="row">
+            &lt;div class="col">Baris 1&lt;/div>
+        &lt;/div>
+
+        &lt;div class="row">
+            &lt;div class="col">Baris 2&lt;/div>
+        &lt;/div>
+
+    &lt;/div>
+
+
+    Setiap .row adalah satu baris baru.
+
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum Pemula
+
+    1️⃣ Taruh .col langsung di container tanpa .row
+
+    ❌ Salah:
+
+    &lt;div class="container">
+        &lt;div class="col">Isi&lt;/div>
+    &lt;/div>
+
+
+    
+    
+    
+    
+    
+    2️⃣ Row di dalam row tanpa kolom
+
+    ❌ Salah:
+
+    &lt;div class="row">
+        &lt;div class="row">
+
+
+    Kalau mau nested row, harus lewat col dulu:
+
+    ✅ Benar:
+
+    &lt;div class="row">
+        &lt;div class="col">
+            &lt;div class="row">
+                &lt;div class="col">Nested&lt;/div>
+            &lt;/div>
+        &lt;/div>
+    &lt;/div>
+
+    
+    
+    
+    
+    
+    🧠 Mindset Profesional
+
+    Row itu bukan cuma baris.
+
+    Row adalah:
+
+    Sistem pengatur kolom.
+
+    Setiap kali kamu lihat desain:
+
+    Ini satu baris atau dua baris?
+
+    Apakah ini row baru?
+
+    Apakah ini nested?
+
+    Kalau kamu mulai berpikir seperti itu → kamu sudah naik level.
+
+    
+    
+    
+    
+    
+    🏁 Ringkasan Singkat
+    Elemen	Fungsi
+    container	Pembungkus utama
+    row	Membuat baris
+    col	Membagi kolom
+
+    Struktur suci Bootstrap:
+
+    Container
+    └── Row
+            └── Column
+</pre>
+
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    🅲 Col (Kolom – Pembagi 12 Sistem)
+
+    Kalau tadi:
+
+    Container = tanah
+
+    Row = lantai
+
+    Sekarang Col = ruangan di dalam lantai itu
+
+    Col adalah:
+
+    Bagian yang benar-benar membagi lebar menjadi beberapa bagian.
+
+    
+    
+    
+    
+    
+    🧠 Konsep Dasarnya Dulu
+
+    Bootstrap membagi 1 baris menjadi:
+
+    12 bagian sama besar
+
+    Setiap .col bisa mengambil sebagian dari 12 bagian itu.
+
+    Contohnya:
+
+    col-6 → ambil 6 dari 12 (setengah)
+
+    col-4 → ambil 4 dari 12 (sepertiga)
+
+    col-3 → ambil 3 dari 12 (seperempat)
+
+    
+    
+    
+    
+    
+    🏗 Struktur Dasar Col
+
+    Contoh paling sederhana:
+
+    &lt;div class="container">
+        &lt;div class="row">
+            &lt;div class="col">Kolom 1&lt;/div>
+            &lt;div class="col">Kolom 2&lt;/div>
+        &lt;/div>
+    &lt;/div>
+
+
+    Kalau pakai col tanpa angka?
+
+    👉 Otomatis dibagi rata.
+
+    Jadi 2 kolom = masing-masing 6 dari 12.
+
+    
+    
+    
+    
+    
+    🧩 Col Dengan Angka (Kontrol Lebar)
+
+    Sekarang kita mulai kontrol manual.
+
+    Contoh 1 — Setengah Setengah
+    &lt;div class="row">
+        &lt;div class="col-6">Kiri&lt;/div>
+        &lt;div class="col-6">Kanan&lt;/div>
+    &lt;/div>
+
+
+    6 + 6 = 12 ✅
+
+    Contoh 2 — Sidebar + Content
+    &lt;div class="row">
+        &lt;div class="col-3">Sidebar&lt;/div>
+        &lt;div class="col-9">Content&lt;/div>
+    &lt;/div>
+
+
+    3 + 9 = 12 ✅
+
+    Ini sering dipakai untuk dashboard.
+
+    Contoh 3 — 3 Kolom Sama Besar
+    &lt;div class="row">
+        &lt;div class="col-4">1&lt;/div>
+        &lt;div class="col-4">2&lt;/div>
+        &lt;div class="col-4">3&lt;/div>
+    &lt;/div>
+
+
+    4 + 4 + 4 = 12 ✅
+
+    
+    
+    
+    
+    
+    📱 Kalau Lebih Dari 12?
+
+    Misalnya:
+
+    &lt;div class="row">
+        &lt;div class="col-8">A&lt;/div>
+        &lt;div class="col-8">B&lt;/div>
+    &lt;/div>
+
+
+    8 + 8 = 16 ❌
+
+    Maka kolom kedua otomatis turun ke bawah.
+
+    Karena satu row cuma punya 12 slot.
+
+    
+    
+    
+    
+    
+    🧠 Col Tanpa Angka Itu Pintar
+
+    Contoh:
+
+    &lt;div class="row">
+        &lt;div class="col">1&lt;/div>
+        &lt;div class="col">2&lt;/div>
+        &lt;div class="col">3&lt;/div>
+    &lt;/div>
+
+
+    Bootstrap otomatis hitung:
+
+    12 dibagi 3 = 4
+    Jadi masing-masing 4.
+
+    Ini cocok kalau tidak peduli ukuran spesifik.
+
+    
+    
+    
+    
+    
+    🔥 Col Itu Responsive
+
+    Ini penting banget.
+
+    col-6 artinya:
+
+    Di semua ukuran layar, lebar tetap 6.
+
+    Kalau mau berubah sesuai layar, nanti kita pakai:
+
+    col-sm-?
+
+    col-md-?
+
+    col-lg-?
+
+    Itu masuk ke materi Breakpoints nanti.
+
+    
+    
+    
+    
+    
+    🧠 Analogi Biar Kebayang
+
+    Bayangin 1 pizza dipotong jadi 12 slice.
+
+    Kalau kamu ambil:
+
+    6 slice → setengah pizza
+
+    4 slice → sepertiga
+
+    3 slice → seperempat
+
+    Itulah cara kerja col.
+
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum Pemula
+
+    1️⃣ Lupa jumlah total harus 12
+    2️⃣ Col langsung di container tanpa row
+    3️⃣ Terlalu banyak nested tanpa sadar
+    4️⃣ Tidak sadar kalau col default = auto equal
+
+    
+    
+    
+    
+    
+    🎯 Mindset Developer
+
+    Setiap lihat desain, langsung mikir:
+
+    Ini berapa dari 12?
+
+    Sidebar berapa?
+
+    Content berapa?
+
+    Kalau di HP gimana?
+
+    Kalau kamu mulai mikir 12 sistem → kamu sudah ngerti grid.
+
+    
+    
+    
+    
+    
+    🏁 Ringkasan Singkat
+    Class	Fungsi
+    col	Bagi rata otomatis
+    col-6	Ambil 6 dari 12
+    col-4	Ambil 4 dari 12
+    col-3	Ambil 3 dari 12
+
+    Row = tempat kolom
+    Col = pembagi lebar
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    🅳 Breakpoints (sm, md, lg, xl, xxl)
+
+    Kalau tadi kita belajar col-6, col-4, dll…
+    itu artinya lebar tetap di semua ukuran layar.
+
+    Nah sekarang kita belajar bikin layout yang:
+
+    Berubah sesuai ukuran layar.
+
+    Itulah fungsi Breakpoints.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Apa Itu Breakpoints?
+
+    Breakpoints adalah:
+
+    Titik perubahan layout berdasarkan lebar layar.
+
+    Artinya:
+
+    Di HP tampilannya bisa beda
+
+    Di tablet beda lagi
+
+    Di laptop beda lagi
+
+    Di monitor besar beda lagi
+
+    Tanpa kamu bikin media query manual.
+
+    
+    
+    
+    
+    
+    
+    
+    📏 Ukuran Breakpoints Bootstrap
+
+    Di Bootstrap 5, urutannya seperti ini:
+
+    Nama	Ukuran Minimal
+    sm	≥ 576px
+    md	≥ 768px
+    lg	≥ 992px
+    xl	≥ 1200px
+    xxl	≥ 1400px
+
+    Artinya:
+
+    sm = layar kecil (HP landscape / tablet kecil)
+
+    md = tablet
+
+    lg = laptop
+
+    xl = desktop
+
+    xxl = monitor besar
+
+    Bootstrap itu mobile-first.
+
+    Artinya:
+
+    Default (tanpa prefix) = untuk HP dulu.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Cara Baca Class Breakpoint
+
+    Formatnya:
+
+    col-{breakpoint}-{jumlah}
+
+
+    Contoh:
+
+    col-md-6
+
+
+    Artinya:
+
+    Jika layar ≥ 768px, maka ambil 6 dari 12.
+
+    Kalau di bawah 768px?
+
+    👉 Jadi full (12).
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Contoh Supaya Klik
+    Contoh 1 — HP 1 Kolom, Laptop 2 Kolom
+    &lt;div class="row">
+        &lt;div class="col-md-6">Kolom 1&lt;/div>
+        &lt;div class="col-md-6">Kolom 2&lt;/div>
+    &lt;/div>
+
+
+    Penjelasan:
+
+    Di HP → masing-masing jadi 12 (turun)
+
+    Di tablet/laptop → jadi 6 + 6
+
+    Hasilnya:
+    HP:
+
+    Kolom 1
+    Kolom 2
+
+
+    Laptop:
+
+    Kolom 1 | Kolom 2
+
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Ini sering banget dipakai.
+
+    🧩 Contoh 2 — Responsive Lebih Detail
+    &lt;div class="row">
+        &lt;div class="col-12 col-md-6 col-lg-4">
+            Konten
+        &lt;/div>
+    &lt;/div>
+
+
+    Artinya:
+
+    HP → 12 (full)
+
+    Tablet → 6 (setengah)
+
+    Laptop → 4 (sepertiga)
+
+    Satu kolom bisa punya banyak aturan.
+
+    Bootstrap akan membaca dari kecil ke besar.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Mobile First Itu Penting?
+
+    Karena Bootstrap didesain seperti ini:
+
+    Default → HP
+    Lalu naik ke sm
+    Lalu md
+    Lalu lg
+    Lalu xl
+
+    Jadi kamu tidak perlu tulis semua.
+
+    Contoh:
+
+    col-md-6
+
+
+    Artinya:
+
+    Di bawah md → full otomatis
+
+    Di md ke atas → 6
+
+    Simpel banget.
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Strategi Layout Profesional
+
+    Biasanya developer pakai pola seperti ini:
+
+    1️⃣ Card List
+    &lt;div class="col-12 col-md-6 col-lg-4">
+
+
+    HP → 1 kolom
+    Tablet → 2 kolom
+    Laptop → 3 kolom
+
+    Ini pola umum marketplace / dashboard.
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ Sidebar Responsive
+    &lt;div class="col-12 col-lg-3">Sidebar&lt;/div>
+    &lt;div class="col-12 col-lg-9">Content&lt;/div>
+
+
+    HP → Sidebar di atas
+    Laptop → Sidebar di kiri
+
+    🔥 Ini pola dashboard modern.
+
+    
+    
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum Pemula
+
+    1️⃣ Pakai col-6 saja tanpa breakpoint → jadi 2 kolom bahkan di HP
+    2️⃣ Tidak sadar default itu mobile
+    3️⃣ Pakai breakpoint terlalu banyak tanpa alasan
+    4️⃣ Tidak test dengan resize browser
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Mindset Layout Responsive
+
+    Setiap kali bikin layout, tanyakan:
+
+    Di HP tampilannya bagaimana?
+
+    Apakah harus 1 kolom?
+
+    Di tablet jadi berapa?
+
+    Di laptop jadi berapa?
+
+    Kalau kamu mulai mikir seperti ini → kamu sudah jadi frontend thinker.
+
+    
+    
+    
+    
+    
+    
+    
+    🏁 Ringkasan Singkat
+    Class	Artinya
+    col-6	6 di semua layar
+    col-md-6	6 mulai tablet ke atas
+    col-lg-4	4 mulai laptop ke atas
+    col-12 col-md-6 col-lg-4	Full → 2 kolom → 3 kolom
+
+    Breakpoints = sistem perubahan layout otomatis berdasarkan ukuran layar.
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    🧮 12 Column System (Bedah Logikanya)
+
+    Ini adalah fondasi matematika di balik Bootstrap.
+
+    🧠 Kenapa Harus 12?
+
+    Bootstrap membagi 1 baris menjadi:
+
+    12 bagian sama besar
+
+    Kenapa 12?
+
+    Karena 12 itu angka yang fleksibel banget:
+
+    12 ÷ 2 = 6
+
+    12 ÷ 3 = 4
+
+    12 ÷ 4 = 3
+
+    12 ÷ 6 = 2
+
+    Artinya:
+    Mudah dibagi jadi 2 kolom, 3 kolom, 4 kolom, 6 kolom.
+
+    Kalau pakai 10?
+    Susah dibagi 3.
+
+    Kalau pakai 8?
+    Kurang fleksibel.
+
+    Makanya 12 dipilih.
+
+    
+    
+    
+    
+    
+    
+    🏗 Cara Kerja 12 Column Secara Visual
+
+    Bayangin satu baris itu seperti ini:
+
+    |1|2|3|4|5|6|7|8|9|10|11|12|
+
+
+    Kamu bebas ambil berapa pun, asal totalnya 12.
+
+    
+    
+    
+    
+    
+    
+    🔥 Contoh Kombinasi yang Valid
+    1️⃣ 6 + 6
+    &lt;div class="row">
+        &lt;div class="col-6">A&lt;/div>
+        &lt;div class="col-6">B&lt;/div>
+    &lt;/div>
+
+
+    Setengah + setengah.
+
+    
+    
+    
+    
+    
+    
+    2️⃣ 4 + 4 + 4
+    &lt;div class="row">
+        &lt;div class="col-4">1&lt;/div>
+        &lt;div class="col-4">2&lt;/div>
+        &lt;div class="col-4">3&lt;/div>
+    &lt;/div>
+
+
+    3 kolom sama besar.
+
+    
+    
+    
+    
+    
+    
+    3️⃣ 3 + 9
+    &lt;div class="row">
+        &lt;div class="col-3">Sidebar&lt;/div>
+        &lt;div class="col-9">Content&lt;/div>
+    &lt;/div>
+
+
+    Layout dashboard klasik.
+
+    
+    
+    
+    
+    
+    
+    4️⃣ 2 + 8 + 2
+    &lt;div class="row">
+        &lt;div class="col-2">Kiri&lt;/div>
+        &lt;div class="col-8">Tengah&lt;/div>
+        &lt;div class="col-2">Kanan&lt;/div>
+    &lt;/div>
+
+
+    Layout simetris tengah besar.
+
+    
+    
+    
+    
+    
+    
+    ⚠ Kalau Lebih Dari 12?
+
+    Misalnya:
+
+    &lt;div class="row">
+        &lt;div class="col-7">A&lt;/div>
+        &lt;div class="col-7">B&lt;/div>
+    &lt;/div>
+
+
+    7 + 7 = 14 ❌
+
+    Maka kolom kedua otomatis turun ke baris baru.
+
+    Kenapa?
+
+    Karena satu row hanya punya 12 slot.
+
+    
+    
+    
+    
+    
+    
+    🧠 12 Column Itu Fleksibel
+
+    Kamu tidak wajib selalu pakai angka.
+
+    Kalau pakai:
+
+    &lt;div class="col">A&lt;/div>
+    &lt;div class="col">B&lt;/div>
+    &lt;div class="col">C&lt;/div>
+
+
+    Bootstrap otomatis bagi 12 menjadi 3 bagian.
+
+    Artinya:
+
+    12 ÷ 3 = 4
+
+    Jadi masing-masing dapat 4.
+
+    📐 Secara Teknis (Sedikit Teknis Tapi Mudah)
+
+    Bootstrap menghitung seperti ini:
+
+    Lebar kolom = (jumlah yang diambil / 12) × 100%
+
+
+    Contoh:
+
+    col-6
+
+    6 ÷ 12 = 0.5
+    0.5 × 100% = 50%
+
+
+    Jadi lebarnya 50%.
+
+    col-3
+
+    3 ÷ 12 = 0.25
+    0.25 × 100% = 25%
+
+
+    Jadi 25%.
+
+    Simpel kan? 😄
+
+    
+    
+    
+    
+    
+    
+    🔥 12 Column + Breakpoints
+
+    Ini yang bikin powerful.
+
+    Contoh:
+
+    &lt;div class="col-12 col-md-6 col-lg-4">
+
+
+    Artinya:
+
+    HP → 12 (100%)
+
+    Tablet → 6 (50%)
+
+    Laptop → 4 (33%)
+
+    Jadi 12 column system bekerja di setiap breakpoint.
+
+    
+    
+    
+    
+    
+    
+    🧠 Mindset Layout Profesional
+
+    Kalau kamu lihat desain Figma misalnya:
+
+    Sidebar 25%
+
+    Content 75%
+
+    Langsung mikir:
+
+    25% ≈ 3
+    75% ≈ 9
+
+    Jadi pakai:
+
+    col-3 + col-9
+
+
+    Kalau lihat 3 card sejajar?
+
+    Langsung mikir:
+
+    12 ÷ 3 = 4
+    → col-4
+
+    Kalau 4 card sejajar?
+
+    12 ÷ 4 = 3
+    → col-3
+
+    Kalau kamu sudah otomatis hitung begitu di kepala → kamu sudah ngerti 12 system.
+
+    
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum
+
+    1️⃣ Tidak sadar total lebih dari 12
+    2️⃣ Campur col auto dan col angka tanpa sadar
+    3️⃣ Tidak perhatikan layout di HP
+    4️⃣ Lupa bahwa 12 itu per row
+
+    
+    
+    
+    
+    
+    
+    🏁 Ringkasan Inti
+
+    12 Column System adalah:
+
+    Sistem pembagian lebar berbasis 12 bagian dalam setiap row.
+
+    Rumus cepat di kepala:
+
+    Setengah = 6
+
+    Sepertiga = 4
+
+    Seperempat = 3
+
+    Dua per tiga = 8
+
+    Seperenam = 2
+
+    Hafalin itu saja dulu 🔥
+</pre>
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+
+<pre>
+    🧭 Offset (Geser Kolom Tanpa Kosong Manual)
+
+    Kalau tadi kita belajar ambil 12 slot,
+    sekarang kita belajar:
+
+    Bagaimana cara menggeser kolom ke kanan tanpa bikin kolom kosong manual.
+
+    
+    
+    
+    
+    
+    
+    🧠 Apa Itu Offset?
+
+    Offset adalah:
+
+    Memberi jarak kosong di sebelah kiri kolom.
+
+    Secara konsep:
+
+    Kita “lompat” beberapa slot sebelum mulai kolom.
+
+    
+    
+    
+    
+    
+    
+    🏗 Analogi Biar Kebayang
+
+    Bayangin lagi 1 baris punya 12 kotak:
+
+    |1|2|3|4|5|6|7|8|9|10|11|12|
+
+
+    Kalau kamu pakai:
+
+    col-6 offset-3
+
+
+    Artinya:
+
+    Lewati 3 kotak dulu
+
+    Ambil 6 kotak setelahnya
+
+    Visualnya jadi:
+
+    |_|_|_|A|A|A|A|A|A|_|_|_|
+
+
+    Tengah-tengah 😎
+
+    
+    
+    
+    
+    
+    
+    🔧 Cara Pakai Offset
+
+    Formatnya:
+
+    offset-{jumlah}
+
+
+    Contoh:
+
+    &lt;div class="row">
+        &lt;div class="col-6 offset-3">
+            Konten Tengah
+        &lt;/div>
+    &lt;/div>
+
+
+    Penjelasan:
+
+    Kolom ambil 6 slot
+
+    Geser 3 slot dari kiri
+
+    Jadi posisinya pas di tengah
+
+    Karena:
+    3 + 6 + 3 = 12
+
+    
+    
+    
+    
+    
+    
+    🔥 Contoh Nyata
+    1️⃣ Konten Tengah
+    &lt;div class="row">
+        &lt;div class="col-4 offset-4">
+            Card Tengah
+        &lt;/div>
+    &lt;/div>
+
+
+    4 + 4 + 4 = 12
+
+    Cocok untuk:
+
+    Login form
+
+    Card info
+
+    Box kecil di tengah
+
+    
+    
+    
+    
+    
+    
+    2️⃣ Geser Sedikit ke Kanan
+    &lt;div class="row">
+        &lt;div class="col-5 offset-2">
+            Konten
+        &lt;/div>
+    &lt;/div>
+
+
+    Artinya:
+    Lewati 2 slot dulu, baru isi 5.
+
+    
+    
+    
+    
+    
+    
+    📱 Offset Bisa Responsive Juga
+
+    Ini yang keren.
+
+    Formatnya:
+
+    offset-{breakpoint}-{jumlah}
+
+
+    Contoh:
+
+    &lt;div class="col-12 col-md-6 offset-md-3">
+        Form Login
+    &lt;/div>
+
+
+    Artinya:
+
+    HP → full 12
+
+    Tablet ke atas → 6 dan digeser 3 (tengah)
+
+    🔥 Ini sering banget dipakai untuk form login.
+
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Tidak Pakai Kolom Kosong Saja?
+
+    Pemula biasanya bikin begini:
+
+    &lt;div class="col-3">&lt;/div>
+    &lt;div class="col-6">Konten&lt;/div>
+    &lt;div class="col-3">&lt;/div>
+
+
+    Secara visual memang sama.
+
+    Tapi secara struktur:
+
+    ❌ Tidak bersih
+    ❌ Tidak fleksibel
+    ❌ Ribet kalau responsive
+
+    Offset lebih rapi dan profesional.
+
+    
+    
+    
+    
+    
+    
+    🧩 Perhitungan Offset
+
+    Ingat aturan penting:
+
+    Total col + offset tidak boleh lebih dari 12.
+
+    Contoh salah:
+
+    &lt;div class="col-8 offset-5">
+
+
+    8 + 5 = 13 ❌
+
+    Layout akan turun ke bawah.
+
+    
+    
+    
+    
+    
+    
+    🧠 Mindset Layout
+
+    Offset itu cocok untuk:
+
+    Centering box
+
+    Membuat layout tidak simetris
+
+    Memberi ruang kosong kiri
+
+    Desain editorial
+
+    Tapi kalau mau center paling simpel sekarang biasanya pakai:
+
+    mx-auto
+
+
+    Contoh:
+
+    &lt;div class="col-6 mx-auto">
+
+
+    Itu cara modern untuk center tanpa hitung offset.
+
+    
+    
+    
+    
+    
+    
+    ⚠ Kesalahan Umum
+
+    1️⃣ Lupa total > 12
+    2️⃣ Tidak pakai breakpoint
+    3️⃣ Campur offset dan margin manual
+    4️⃣ Tidak test di HP
+
+    
+    
+    
+    
+    
+    
+    🏁 Ringkasan Singkat
+    Class	Fungsi
+    offset-3	Geser 3 slot
+    offset-md-3	Geser 3 mulai tablet
+    col-6 offset-3	Tengah sempurna
+
+    Offset = teknik geser kolom secara sistem grid.
+</pre>
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    🟢 Apa Itu Order?
+
+    Secara default…
+
+    Urutan kolom mengikuti urutan HTML.
+
+    &lt;div class="row">
+    &lt;div class="col">Kolom 1&lt;/div>
+    &lt;div class="col">Kolom 2&lt;/div>
+    &lt;/div>
+
+
+    Ya otomatis tampil:
+
+    Kolom 1 | Kolom 2
+
+
+    Tapi dengan order, kita bisa bilang ke Bootstrap:
+
+    "Tolong tampilkan kolom ini lebih dulu, walaupun di HTML dia ada di bawah."
+
+    Tanpa ubah HTML sama sekali.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Ini Bisa Terjadi?
+
+    Karena Bootstrap Grid pakai:
+
+    display: flex
+
+    dan Flexbox punya properti: order
+
+    Bootstrap cuma membungkus itu jadi class:
+
+    order-1
+    order-2
+    order-3
+
+
+    Semakin kecil angkanya → semakin dulu tampilnya.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 Contoh Dasar
+    &lt;div class="row">
+    &lt;div class="col order-2">Kolom A&lt;/div>
+    &lt;div class="col order-1">Kolom B&lt;/div>
+    &lt;/div>
+
+
+    HTML urutan:
+
+    A
+    B
+
+
+    Tampilan di browser:
+
+    B | A
+
+
+    Karena:
+
+    Kolom B → order-1 (lebih kecil)
+
+    Kolom A → order-2
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 Skala Angka Order
+
+    Bootstrap menyediakan:
+
+    order-1 sampai order-5
+    order-0
+    order-first
+    order-last
+
+    🔹 order-0
+
+    Urutan default (normal)
+
+    🔹 order-first
+
+    Selalu jadi paling depan
+
+    🔹 order-last
+
+    Selalu jadi paling belakang
+
+    
+    
+    
+    
+    
+    
+    
+    🟡 Contoh Lebih Real
+
+    Bayangkan layout blog:
+
+    HTML:
+
+    &lt;div class="row">
+    &lt;div class="col-md-8">Konten&lt;/div>
+    &lt;div class="col-md-4">Sidebar&lt;/div>
+    &lt;/div>
+
+
+    Di desktop:
+
+    Konten | Sidebar
+
+
+    Tapi di mobile kita ingin:
+
+    Sidebar
+    Konten
+
+
+    Solusinya:
+
+    &lt;div class="row">
+    &lt;div class="col-md-8 order-2 order-md-1">Konten&lt;/div>
+    &lt;div class="col-md-4 order-1 order-md-2">Sidebar&lt;/div>
+    &lt;/div>
+
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Artinya:
+
+    Di mobile → sidebar dulu
+
+    Di desktop → kembali normal
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Ini yang bikin layout responsive jadi fleksibel banget.
+
+    🔴 Order + Breakpoint
+
+    Order bisa digabung dengan breakpoint:
+
+    order-sm-1
+    order-md-2
+    order-lg-1
+
+
+    Artinya:
+
+    Urutan bisa beda tiap ukuran layar
+
+    Contoh:
+
+    &lt;div class="col-12 col-md-6 order-2 order-md-1">
+
+
+    HP → urutan ke-2
+
+    Desktop → urutan ke-1
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kapan Harus Pakai Order?
+
+    Gunakan kalau:
+
+    ✅ Mau ubah layout tanpa ubah struktur HTML
+    ✅ Mau mobile layout beda dengan desktop
+    ✅ Mau bikin layout kompleks (hero + image + text zigzag)
+    ✅ Mau SEO tetap bagus (HTML tetap urut logis)
+
+    
+    
+    
+    
+    
+    
+    
+    ⚠️ Catatan Penting
+
+    Order hanya mengubah tampilan visual
+
+    Screen reader tetap membaca sesuai urutan HTML
+
+    Jadi untuk SEO dan aksesibilitas, HTML tetap harus logis
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Studi Kasus Nyata
+
+    Misalnya landing page:
+
+    HTML:
+
+    Text
+    Image
+
+
+    Desktop ingin:
+
+    Text | Image
+
+
+    Mobile ingin:
+
+    Image
+    Text
+
+
+    Gunakan order.
+
+    Ini teknik yang sering dipakai di website profesional.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Ringkasan Grid System Sampai Sekarang
+
+    Kita sudah belajar:
+
+    Container → pembungkus
+
+    Row → pembagi baris
+
+    Col → pembagi kolom
+
+    Breakpoint → responsive control
+
+    12 column logic → sistem matematikanya
+
+    Offset → geser tanpa kolom kosong
+
+    Order → ubah urutan tanpa ubah HTML
+
+    Sekarang kamu sudah masuk level:
+
+    🔥 "Bootstrap bukan cuma pakai class, tapi ngerti sistemnya."
+</pre>
+
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+<pre>
+    👉 Gutters (Jarak Antar Kolom)
+    🧠 Apa Itu Gutter?
+
+    Gutter adalah jarak antar kolom di dalam grid.
+
+    Misalnya kamu punya:
+
+    | Col 1 | Col 2 | Col 3 |
+
+
+    Nah jarak di antara kolom-kolom itu = gutter.
+
+    Kalau nggak ada gutter, semua kolom akan nempel.
+
+    
+    
+    
+    
+    
+    🔵 Secara Default
+
+    Bootstrap sudah otomatis memberi gutter.
+
+    Kenapa bisa ada jarak?
+
+    Karena:
+
+    .row punya negative margin
+
+    .col punya padding kiri dan kanan
+
+    Itu yang menciptakan jarak antar kolom.
+
+    
+    
+    
+    
+    
+    🟣 Cara Mengatur Gutter
+
+    Bootstrap pakai sistem:
+
+    g-*
+    gx-*  (horizontal)
+    gy-*  (vertical)
+
+    
+    
+    
+    
+    
+    🟢 1️⃣ g-* (Semua Arah)
+    &lt;div class="row g-3">
+
+
+    Artinya:
+
+    Jarak horizontal ✔
+
+    Jarak vertical ✔
+
+    Skala angka biasanya:
+
+    0 sampai 5
+
+
+    Semakin besar angka → semakin lebar jaraknya.
+
+    
+    
+    
+    
+    
+    🟡 2️⃣ gx-* (Horizontal Only)
+    &lt;div class="row gx-5">
+
+
+    Mengatur jarak kiri–kanan saja.
+
+    Dipakai kalau:
+
+    Mau kolom renggang
+
+    Tapi antar baris tetap rapat
+
+    
+    
+    
+    
+    
+    🔵 3️⃣ gy-* (Vertical Only)
+    &lt;div class="row gy-4">
+
+
+    Mengatur jarak atas–bawah saja.
+
+    Cocok untuk:
+
+    Grid card
+
+    Layout produk
+
+    Galeri
+
+    
+    
+    
+    
+    
+    🔴 Menghilangkan Gutter
+
+    Kalau mau kolom nempel tanpa jarak:
+
+    &lt;div class="row g-0">
+
+
+    Semua kolom jadi menempel.
+
+    Biasanya dipakai untuk:
+
+    Layout full width image
+
+    Grid foto tanpa jarak
+
+    
+    
+    
+    
+    
+    🧠 Gutter + Breakpoint
+
+    Bisa juga responsive:
+
+    &lt;div class="row g-1 g-md-4">
+
+
+    Artinya:
+
+    Mobile → jarak kecil
+
+    Desktop → jarak lebih lebar
+
+    Ini bikin layout lebih fleksibel.
+
+    
+    
+    
+    
+    
+    🎯 Contoh Visual Logika
+
+    Bayangkan kamu bikin grid produk:
+
+    &lt;div class="container">
+    &lt;div class="row g-4">
+        &lt;div class="col-md-4">Produk 1&lt;/div>
+        &lt;div class="col-md-4">Produk 2&lt;/div>
+        &lt;div class="col-md-4">Produk 3&lt;/div>
+    &lt;/div>
+    &lt;/div>
+
+
+    Hasil:
+
+    Mobile → produk turun ke bawah
+
+    Desktop → 3 kolom sejajar
+
+    Ada jarak rapi antar card
+
+    Tanpa g-4 → bakal terlalu mepet.
+
+    
+    
+    
+    
+    
+    ⚠️ Catatan Penting
+
+    Gutter bekerja di dalam .row
+
+    Jangan kasih margin manual ke .col (bisa rusak sistem)
+
+    Kalau mau jarak luar grid → pakai margin utility (mt-3, dll)
+
+    
+    
+    
+    
+    
+    🧠 Ringkasan
+    Class	Fungsi
+    g-*	Jarak semua arah
+    gx-*	Jarak kiri–kanan
+    gy-*	Jarak atas–bawah
+    g-0	Hilangkan semua jarak
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
