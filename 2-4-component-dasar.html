@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+
+<pre>
+    🟢 Component Dasar Bootstrap
+
+    Kalau sebelumnya kita belajar:
+
+    Grid → struktur layout
+
+    Utility → styling cepat
+
+    Flex → pengaturan posisi
+
+    Sekarang kita masuk ke:
+
+    
+    
+    
+    
+    
+    
+    
+    🧩 Komponen siap pakai (Ready-to-use UI Components)
+
+    🧠 1️⃣ Apa Itu Component di Bootstrap?
+
+    Component adalah:
+
+    Elemen UI yang sudah jadi dan siap digunakan.
+
+    Bukan cuma styling.
+    Tapi sudah punya:
+
+    Struktur HTML
+
+    Class bawaan
+
+    Kadang ada JavaScript interaktif
+
+    Contoh nyata:
+
+    Tombol
+
+    Card
+
+    Navbar
+
+    Modal
+
+    Form
+
+    Dropdown
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 2️⃣ Perbedaan Utility vs Component
+
+    Utility:
+
+    Class kecil → 1 fungsi
+
+
+    Component:
+
+    Gabungan banyak class + struktur HTML → jadi satu elemen siap pakai
+
+
+    Contoh:
+
+    Utility:
+
+    &lt;div class="bg-primary text-white p-3 rounded">
+
+
+    Component:
+
+    &lt;button class="btn btn-primary">
+
+
+    Component sudah punya:
+
+    Padding
+
+    Warna
+
+    Hover effect
+
+    Active state
+
+    Disabled state
+
+    Semua otomatis 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 3️⃣ Kenapa Component Itu Powerful?
+
+    Karena kamu tidak perlu mendesain dari nol.
+
+    Misalnya bikin modal sendiri tanpa Bootstrap:
+
+    Harus bikin overlay
+
+    Animasi
+
+    Close button
+
+    Z-index
+
+    Scroll lock
+
+    Responsive
+
+    Dengan Bootstrap:
+    Tinggal pakai &lt;div class="modal"> ✔
+
+    
+    
+    
+    
+    
+    
+    
+        🟡 4️⃣ Ada 2 Jenis Component
+    🔹 A. Pure CSS Component
+
+    Tidak butuh JavaScript.
+    Contoh:
+
+    Button
+
+    Card
+
+    Badge
+
+    Table
+
+    Alert (basic)
+
+    
+    
+    
+    
+    
+    
+    
+    🔹 B. JavaScript Component
+
+    Butuh file JS Bootstrap aktif.
+
+    Contoh:
+
+    Modal
+
+    Dropdown
+
+    Collapse
+
+    Navbar toggle
+
+    Tooltip
+
+    Kalau tidak load JS → tidak interaktif.
+
+    
+    
+    
+    
+    
+    
+    
+    🔴 5️⃣ Filosofi Component Bootstrap
+
+    Bootstrap dirancang supaya:
+
+    Konsisten
+
+    Responsive
+
+    Mudah dikombinasikan dengan utility
+
+    Mudah dikustomisasi
+
+    Contoh:
+
+    &lt;button class="btn btn-primary w-100 rounded-pill shadow">
+
+
+    Button + Utility = Lebih fleksibel 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 6️⃣ Pola Struktur Component
+
+    Biasanya component punya:
+
+    Parent class utama
+
+    Child element dengan class khusus
+
+    Contoh Card:
+
+    &lt;div class="card">
+    &lt;div class="card-body">
+        Isi
+    &lt;/div>
+    &lt;/div>
+
+
+    Bootstrap sudah tahu mana header, body, footer.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 7️⃣ Kenapa Ini Penting Buat Kamu?
+
+    Karena dengan komponen ini kamu bisa bikin:
+
+    Landing page
+
+    Dashboard admin
+
+    Website company profile
+
+    Sistem login
+
+    CRUD interface
+
+    Tanpa nulis CSS panjang.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 8️⃣ Urutan Belajar yang Benar
+
+    Kita akan bahas satu-satu:
+
+    1️⃣ Button → paling dasar
+    2️⃣ Card → struktur konten
+    3️⃣ Navbar → navigasi
+    4️⃣ Alert → notifikasi
+    5️⃣ Badge → label kecil
+    6️⃣ Form → input user
+    7️⃣ Table → data
+    8️⃣ Modal → popup
+    9️⃣ Dropdown → menu turun
+    🔟 Collapse → buka tutup konten
+
+    Semua ini sering banget dipakai di project Laravel & dashboard.
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Mindset Upgrade
+
+    Sekarang kamu bukan lagi:
+
+    “Belajar class satu-satu”
+
+    Tapi masuk ke:
+
+    “Merakit UI profesional dari komponen siap pakai”
+</pre>
+
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    🔘 BUTTON di Bootstrap
+
+    Button itu bukan cuma tombol klik biasa.
+
+    Di dunia UI/UX, button itu:
+
+    Call to Action (CTA)
+
+    Trigger aksi (submit, buka modal, hapus data)
+
+    Navigasi
+
+    Konfirmasi tindakan
+
+    Interaksi utama user
+
+    Kalau diibaratkan:
+
+    Button = pintu aksi dari user ke sistem
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 1️⃣ Struktur Dasar Button
+
+    Bootstrap punya 2 cara bikin button:
+
+    Cara 1 — Pakai &lt;button>
+    &lt;button class="btn btn-primary">Klik Saya&lt;/button>
+
+    Cara 2 — Pakai &lt;a> (link jadi tombol)
+    &lt;a href="#" class="btn btn-primary">Pergi&lt;/a>
+
+    Cara 3 — Pakai &lt;input>
+    &lt;input type="submit" class="btn btn-primary" value="Submit">
+
+
+    📌 Intinya:
+    Selama ada class btn, dia akan jadi tombol bootstrap.
+
+    
+    
+    
+    
+    
+    
+    
+    🎨 2️⃣ Warna Button (Contextual Button)
+
+    Bootstrap punya sistem warna siap pakai:
+
+    Class	Fungsi
+    btn-primary	Aksi utama
+    btn-secondary	Aksi pendukung
+    btn-success	Berhasil
+    btn-danger	Hapus / Bahaya
+    btn-warning	Peringatan
+    btn-info	Informasi
+    btn-light	Warna terang
+    btn-dark	Warna gelap
+
+    Contoh:
+
+    &lt;button class="btn btn-success">Simpan&lt;/button>
+    &lt;button class="btn btn-danger">Hapus&lt;/button>
+    &lt;button class="btn btn-warning">Edit&lt;/button>
+
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Best practice:
+
+    Gunakan primary untuk aksi paling penting
+
+    Jangan semua tombol pakai primary
+
+    🪶 3️⃣ Outline Button (Versi Lebih Ringan)
+
+    Kalau mau lebih minimalis:
+
+    &lt;button class="btn btn-outline-primary">Outline&lt;/button>
+
+
+    Bedanya:
+
+    Tidak ada background
+
+    Hanya border dan text warna
+
+    Cocok untuk:
+
+    Aksi sekunder
+
+    UI modern clean
+
+    
+    
+    
+    
+    
+    
+    
+    📏 4️⃣ Ukuran Button
+
+    Bootstrap punya ukuran:
+
+    Besar
+    &lt;button class="btn btn-primary btn-lg">Besar&lt;/button>
+
+    Kecil
+    &lt;button class="btn btn-primary btn-sm">Kecil&lt;/button>
+
+
+    📌 Default = ukuran normal.
+
+    
+    
+    
+    
+    
+    
+    
+    📦 5️⃣ Button Full Width
+
+    Kalau mau tombol selebar parent:
+
+    &lt;button class="btn btn-primary w-100">Full Width&lt;/button>
+
+
+    Dulu ada btn-block (Bootstrap 4),
+    di Bootstrap 5 pakai w-100.
+
+    Cocok untuk:
+
+    Form login
+
+    Checkout
+
+    Mobile UI
+
+    
+    
+    
+    
+    
+    
+    
+    🚫 6️⃣ Disabled Button
+
+    Kalau mau dimatikan:
+
+    &lt;button class="btn btn-primary" disabled>Proses&lt;/button>
+
+
+    Atau kalau pakai &lt;a>:
+
+    &lt;a class="btn btn-primary disabled">Link&lt;/a>
+
+    
+    
+    
+    
+    
+    
+    
+    🔁 7️⃣ Button Group
+
+    Gabungkan beberapa tombol jadi satu baris rapat:
+
+    &lt;div class="btn-group">
+    &lt;button class="btn btn-primary">Kiri&lt;/button>
+    &lt;button class="btn btn-primary">Tengah&lt;/button>
+    &lt;button class="btn btn-primary">Kanan&lt;/button>
+    &lt;/div>
+
+
+    Cocok untuk:
+
+    Filter
+
+    Pagination sederhana
+
+    Toggle pilihan
+
+    
+    
+    
+    
+    
+    
+    
+    🔘 8️⃣ Toggle Button
+
+    Bootstrap bisa bikin tombol seperti switch:
+
+    &lt;input type="checkbox" class="btn-check" id="btn-check">
+    &lt;label class="btn btn-outline-primary" for="btn-check">Toggle&lt;/label>
+
+
+    Kalau diklik → berubah aktif.
+
+    
+    
+    
+    
+    
+    
+    
+    🧩 9️⃣ Button dengan Icon
+
+    Biasanya dipakai dengan icon library seperti:
+
+    Font Awesome
+
+    Bootstrap Icons
+
+    Contoh:
+
+    &lt;button class="btn btn-success">
+    &lt;i class="bi bi-check">&lt;/i> Simpan
+    &lt;/button>
+
+
+    📌 Tips:
+    Icon di kiri teks lebih umum.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 10️⃣ Best Practice Desain Button
+
+    🔥 Jangan terlalu banyak warna berbeda dalam 1 halaman
+    🔥 Maksimal 1 primary action
+    🔥 Gunakan danger hanya untuk aksi destruktif
+    🔥 Jaga konsistensi ukuran
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Konsep Penting yang Harus Kamu Tangkap
+
+    Button itu bukan cuma styling.
+
+    Dia punya makna:
+
+    Warna = level kepentingan
+
+    Ukuran = prioritas
+
+    Posisi = arah perhatian
+
+    Disabled = state sistem
+
+    Kalau kamu bikin sistem (misal Laravel project kamu 🔥),
+    Button itu jadi bagian UX yang menentukan alur user.
+</pre>
+
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+
+<pre>
+    2️⃣ CARD (Kotak Konten Modern)
+    🧠 Apa Itu Card?
+
+    Card itu adalah wadah konten berbentuk kotak rapi.
+
+    Biasanya berisi:
+
+    Judul
+
+    Deskripsi
+
+    Gambar
+
+    Tombol
+
+    Statistik
+
+    Form kecil
+
+    Kalau diibaratkan:
+
+    Card = container pintar untuk membungkus satu informasi utuh.
+
+    Di dashboard Laravel kamu nanti,
+    hampir semua statistik akan pakai card.
+
+    
+    
+    
+    
+    
+    
+    
+    📦 1️⃣ Struktur Dasar Card
+
+    Struktur paling sederhana:
+
+    &lt;div class="card">
+    &lt;div class="card-body">
+        Ini isi card
+    &lt;/div>
+    &lt;/div>
+
+
+    Selesai.
+    Minimal cuma itu.
+
+    
+    
+    
+    
+    
+    
+    
+    🧱 2️⃣ Struktur Lengkap Card
+
+    Biasanya card punya beberapa bagian:
+
+    &lt;div class="card">
+    &lt;div class="card-header">
+        Judul Card
+    &lt;/div>
+
+    &lt;div class="card-body">
+        &lt;h5 class="card-title">Card Title&lt;/h5>
+        &lt;p class="card-text">Isi deskripsi card.&lt;/p>
+        &lt;a href="#" class="btn btn-primary">Action&lt;/a>
+    &lt;/div>
+
+    &lt;div class="card-footer">
+        Footer Info
+    &lt;/div>
+    &lt;/div>
+
+    Bagian-bagiannya:
+    Class	Fungsi
+    card	Wadah utama
+    card-header	Bagian atas
+    card-body	Isi utama
+    card-footer	Bagian bawah
+    card-title	Judul
+    card-text	Paragraf
+
+    📌 Kamu bebas pakai sebagian saja.
+
+    
+    
+    
+    
+    
+    
+    
+    🖼 3️⃣ Card dengan Gambar
+
+    Contoh umum untuk landing page:
+
+    &lt;div class="card" style="width: 18rem;">
+    &lt;img src="gambar.jpg" class="card-img-top" alt="...">
+    &lt;div class="card-body">
+        &lt;h5 class="card-title">Judul Produk&lt;/h5>
+        &lt;p class="card-text">Deskripsi singkat produk.&lt;/p>
+        &lt;a href="#" class="btn btn-primary">Beli&lt;/a>
+    &lt;/div>
+    &lt;/div>
+
+    Jenis gambar card:
+    Class	Posisi
+    card-img-top	Gambar di atas
+    card-img-bottom	Gambar di bawah
+    
+    
+    
+    
+    
+    
+    
+    📊 4️⃣ Card untuk Dashboard Statistik
+
+    Ini yang sering dipakai di admin panel:
+
+    &lt;div class="card shadow-sm">
+    &lt;div class="card-body">
+        &lt;h6 class="text-muted">Total User&lt;/h6>
+        &lt;h3 class="fw-bold">1,250&lt;/h3>
+    &lt;/div>
+    &lt;/div>
+
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Biasanya dikombinasikan dengan:
+
+    Grid system
+
+    Shadow
+
+    Warna background
+
+    Contoh layout 4 card sejajar:
+
+    &lt;div class="row">
+    &lt;div class="col-md-3">
+        &lt;div class="card">...&lt;/div>
+    &lt;/div>
+    &lt;div class="col-md-3">
+        &lt;div class="card">...&lt;/div>
+    &lt;/div>
+    &lt;div class="col-md-3">
+        &lt;div class="card">...&lt;/div>
+    &lt;/div>
+    &lt;div class="col-md-3">
+        &lt;div class="card">...&lt;/div>
+    &lt;/div>
+    &lt;/div>
+
+    
+    
+    
+    
+    
+    
+    
+    🎨 5️⃣ Card dengan Background Warna
+
+    Card bisa dikombinasikan dengan utility background:
+
+    &lt;div class="card text-white bg-primary">
+    &lt;div class="card-body">
+        Card Biru
+    &lt;/div>
+    &lt;/div>
+
+
+    Contoh warna lain:
+
+    bg-success
+
+    bg-danger
+
+    bg-warning
+
+    
+    
+    
+    
+    
+    
+    
+    📐 6️⃣ Card Group
+
+    Kalau mau beberapa card tinggi sama rata:
+
+    &lt;div class="card-group">
+    &lt;div class="card">...&lt;/div>
+    &lt;div class="card">...&lt;/div>
+    &lt;div class="card">...&lt;/div>
+    &lt;/div>
+
+
+    📌 Tapi sekarang lebih sering pakai grid (row + col).
+
+    
+    
+    
+    
+    
+    
+    
+    🪶 7️⃣ Card + Shadow + Rounded (Modern Look)
+
+    Gabungan yang sering dipakai:
+
+    &lt;div class="card shadow-lg border-0 rounded-4">
+    &lt;div class="card-body">
+        Card Modern
+    &lt;/div>
+    &lt;/div>
+
+
+    Efeknya:
+
+    Lebih clean
+
+    Lebih premium
+
+    Lebih modern
+
+    
+    
+    
+    
+    
+    
+    
+    📚 Card di Dunia Nyata
+
+    Hampir semua UI modern pakai konsep card, termasuk:
+
+    Google (Material Design)
+
+    Facebook
+
+    Shopee
+
+    Tokopedia
+
+    Kenapa?
+
+    Karena card:
+
+    Mudah dipindah
+
+    Mudah diatur grid
+
+    Mudah responsif
+
+    Modular
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Filosofi Card (Yang Jarang Dibahas)
+
+    Card itu bukan cuma kotak.
+
+    Dia punya prinsip:
+
+    ✅ Satu card = satu konteks informasi
+    ✅ Jangan campur terlalu banyak isi
+    ✅ Gunakan whitespace
+    ✅ Gunakan hierarchy (judul besar, deskripsi kecil)
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kesimpulan
+
+    Card adalah:
+
+    Komponen paling fleksibel
+
+    Cocok untuk dashboard
+
+    Cocok untuk landing page
+
+    Cocok untuk katalog
+
+    Cocok untuk statistik
+
+    Kalau kamu nanti bikin dashboard Laravel role master 🔥
+    100% pasti pakai card buat:
+
+    Total user
+
+    Total transaksi
+
+    Status pajak
+
+    Summary laporan
+</pre>
+
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+
+<pre>
+    3️⃣ NAVBAR (Navigasi Utama Website)
+    🧠 Apa Itu Navbar?
+
+    Navbar = menu navigasi utama yang biasanya ada di:
+
+    Paling atas website
+
+    Kadang di samping (sidebar)
+
+    Kadang fixed (selalu ikut saat scroll)
+
+    Navbar itu seperti:
+
+    "Peta jalan" supaya user tahu mau ke mana.
+
+    Tanpa navbar → website terasa bingung.
+
+    
+    
+    
+    
+    
+    
+    
+    📦 Struktur Dasar Navbar
+
+    Versi paling sederhana:
+
+    &lt;nav class="navbar navbar-expand-lg navbar-light bg-light">
+    &lt;div class="container">
+        &lt;a class="navbar-brand" href="#">Brand&lt;/a>
+    &lt;/div>
+    &lt;/nav>
+
+    
+    
+    
+    
+    
+    
+    
+    🔎 Penjelasan Class
+    Class	Fungsi
+    navbar	Mengaktifkan style navbar
+    navbar-expand-lg	Expand di layar besar
+    navbar-light	Warna teks cocok untuk background terang
+    bg-light	Background warna terang
+    
+    
+    
+    
+    
+    
+    
+    🏗 Struktur Navbar Lengkap
+
+    Ini versi real-world:
+
+    &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    &lt;div class="container">
+        
+        &lt;a class="navbar-brand" href="#">MyWebsite&lt;/a>
+
+        &lt;button class="navbar-toggler" 
+                type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#navbarNav">
+        &lt;span class="navbar-toggler-icon">&lt;/span>
+        &lt;/button>
+
+        &lt;div class="collapse navbar-collapse" id="navbarNav">
+        &lt;ul class="navbar-nav ms-auto">
+            &lt;li class="nav-item">
+            &lt;a class="nav-link active" href="#">Home&lt;/a>
+            &lt;/li>
+            &lt;li class="nav-item">
+            &lt;a class="nav-link" href="#">About&lt;/a>
+            &lt;/li>
+            &lt;li class="nav-item">
+            &lt;a class="nav-link" href="#">Contact&lt;/a>
+            &lt;/li>
+        &lt;/ul>
+        &lt;/div>
+
+    &lt;/div>
+    &lt;/nav>
+
+    
+    
+    
+    
+    
+    
+    
+    🧩 Bagian-bagian Navbar
+    1️⃣ navbar-brand
+
+    Biasanya:
+
+    Logo
+
+    Nama brand
+
+    Contoh:
+
+    &lt;a class="navbar-brand" href="#">Study Selling&lt;/a>
+
+
+    Kalau kamu bikin brand seperti Study Selling atau Dias, bagian ini penting banget.
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ navbar-nav
+
+    Wadah menu navigasi.
+
+    Di dalamnya ada:
+
+    nav-item
+
+    nav-link
+
+    
+    
+    
+    
+    
+    
+    
+    3️⃣ navbar-toggler
+
+    Ini tombol hamburger ☰ saat layar kecil.
+
+    Bootstrap otomatis bikin navbar jadi mobile-friendly.
+
+    
+    
+    
+    
+    
+    
+    
+    📱 Kenapa Ada navbar-expand-lg?
+
+    Ini bagian penting.
+
+    Class	Artinya
+    navbar-expand-sm	Expand mulai layar small
+    navbar-expand-md	Expand mulai medium
+    navbar-expand-lg	Expand mulai large
+    navbar-expand-xl	Expand mulai extra large
+
+    Artinya:
+
+    Kalau pakai:
+
+    navbar-expand-lg
+
+
+    👉 Di layar kecil → menu jadi collapse
+    👉 Di layar besar → menu tampil horizontal
+
+    
+    
+    
+    
+    
+    
+    
+    🎨 Warna Navbar
+    Versi Gelap
+    navbar-dark bg-dark
+
+    Versi Terang
+    navbar-light bg-light
+
+    Warna Custom
+    navbar-dark bg-primary
+
+    
+    
+    
+    
+    
+    
+    
+    📌 Navbar Fixed (Menempel di Atas)
+    &lt;nav class="navbar fixed-top navbar-dark bg-dark">
+
+
+    Atau:
+
+    sticky-top
+
+
+    Perbedaan:
+
+    Class	Perilaku
+    fixed-top	Selalu di atas
+    sticky-top	Menempel saat discroll
+    
+    
+    
+    
+    
+    
+    
+    🧠 Navbar dalam Dunia Nyata
+
+    Semua website besar pakai navbar, misalnya:
+
+    YouTube
+
+    GitHub
+
+    Instagram
+
+    Karena:
+
+    Navbar = Identitas + Navigasi + Akses cepat
+
+    
+    
+    
+    
+    
+    
+    
+    🏗 Navbar + Login (Contoh Dashboard)
+
+    Kalau nanti kamu bikin dashboard Laravel:
+
+    &lt;ul class="navbar-nav ms-auto">
+    &lt;li class="nav-item">
+        &lt;a class="nav-link" href="#">Dashboard&lt;/a>
+    &lt;/li>
+    &lt;li class="nav-item">
+        &lt;a class="nav-link" href="#">Logout&lt;/a>
+    &lt;/li>
+    &lt;/ul>
+
+
+    Biasanya:
+
+    Menu kiri = navigasi
+
+    Menu kanan = user profile
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Filosofi Navbar (Yang Jarang Dibahas)
+
+    Navbar harus:
+
+    ✅ Simpel
+    ✅ Tidak terlalu banyak menu
+    ✅ Jelas
+    ✅ Responsif
+    ✅ Konsisten
+
+    Kalau terlalu ramai → user bingung.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kesimpulan
+
+    Navbar adalah:
+
+    Tulang punggung navigasi
+
+    Komponen wajib semua website
+
+    Otomatis responsif dengan Bootstrap
+
+    Bisa dikombinasikan dengan dropdown, search, dll
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
