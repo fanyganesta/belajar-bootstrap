@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+<pre>
+    2️⃣ Bootstrap via Sass
+
+    (Install → Import → Modify Design System)
+
+    Ini bukan lagi override luar.
+
+    Ini kita masuk ke dalam source Bootstrap dan ubah variabelnya sebelum dia dikompilasi jadi CSS.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Harus Sass?
+
+    Override CSS itu seperti:
+
+    Mengecat ulang tembok.
+
+    Sass itu seperti:
+
+    Mengubah bahan bangunannya sebelum rumah dibangun.
+
+    Kalau kamu ingin:
+
+    ✔ Ubah semua warna global
+    ✔ Ubah radius sistem
+    ✔ Ubah font seluruh aplikasi
+    ✔ Ubah skala spacing
+    ✔ Hapus komponen tertentu
+    ✔ Build versi ringan
+
+    Maka Sass adalah jalannya.
+
+    
+    
+    
+    
+    
+    
+    
+    🔵 A. Install via npm
+
+    Ini berlaku kalau kamu pakai:
+
+    Vite
+
+    Laravel
+
+    Webpack
+
+    Project modern
+
+    Install dulu:
+
+    npm install bootstrap
+
+    Bootstrap akan masuk ke:
+
+    node_modules/bootstrap
+
+    Di dalamnya ada:
+
+    scss/
+    dist/
+    js/
+
+    Kita pakai folder scss.
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 B. Buat File SCSS Sendiri
+
+    Buat file:
+
+    resources/scss/app.scss
+
+    Lalu isi seperti ini:
+
+    // 1️⃣ Override variable dulu
+    $primary: #000000;
+    $border-radius: 4px;
+    $font-family-base: 'Inter', sans-serif;
+
+    
+    
+    
+    
+    
+    
+    
+    // 2️⃣ Import bootstrap
+    @import "bootstrap/scss/bootstrap";
+
+    ⚠️ Penting:
+    Variable HARUS ditulis sebelum import bootstrap.
+
+    Karena Bootstrap membaca variable di awal compile.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Cara Kerja Ini
+
+    Saat kamu jalankan build (Vite / Mix):
+
+    Sass baca variable kamu
+
+    Bootstrap generate ulang semua CSS
+
+    Semua komponen ikut berubah
+
+    Itu bukan override.
+
+    Itu regenerate design system.
+
+    
+    
+    
+    
+    
+    
+    
+    🎨 C. Modify Design System (Bagian Serunya)
+
+    Sekarang kita bedah yang bisa diubah.
+
+    i. Color Palette
+
+    Bootstrap punya map warna:
+
+    $primary
+    $secondary
+    $success
+    $danger
+    $warning
+    $info
+    $light
+    $dark
+
+    Contoh ubah:
+
+    $primary: #111111;
+    $success: #16a34a;
+    $danger: #dc2626;
+
+    Semua:
+
+    btn-primary
+
+    bg-primary
+
+    text-primary
+
+    alert-primary
+
+    Langsung berubah.
+
+    🔥 Powerful banget.
+
+    
+    
+    
+    
+    
+    
+    
+    ii. Border Radius
+
+    Bootstrap default radius cukup besar.
+
+    Kalau kamu mau sharp:
+
+    $border-radius: 4px;
+    $border-radius-lg: 6px;
+    $border-radius-sm: 2px;
+
+    Semua:
+
+    button
+
+    card
+
+    input
+
+    modal
+
+    Langsung ikut berubah.
+
+    
+    
+    
+    
+    
+    
+    
+    iii. Font System
+
+    Ubah global font:
+
+    $font-family-base: 'Poppins', sans-serif;
+    $font-size-base: 1rem;
+
+    Seluruh body dan komponen ikut berubah.
+
+    Tidak perlu override satu-satu.
+
+    
+    
+    
+    
+    
+    
+    
+    iv. Spacing Scale (Level Advanced)
+
+    Bootstrap punya skala spacing:
+
+    $spacer: 1rem;
+
+    $spacers: (
+    0: 0,
+    1: $spacer * .25,
+    2: $spacer * .5,
+    3: $spacer,
+    4: $spacer * 1.5,
+    5: $spacer * 3,
+    );
+
+    Kamu bisa ubah:
+
+    $spacer: 0.8rem;
+
+    Semua:
+
+    m-3
+
+    p-4
+
+    mt-5
+
+    Ikut berubah proporsinya.
+
+    Ini sudah masuk ke design scale engineering 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Partial Import (Lebih Advanced)
+
+    Kalau kamu mau kontrol lebih dalam:
+
+    @import "bootstrap/scss/functions";
+    @import "bootstrap/scss/variables";
+
+    // override variable di sini
+
+    @import "bootstrap/scss/bootstrap";
+
+    Ini memberi kamu kontrol lebih detail.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kapan Harus Pakai Sass?
+
+    Kalau:
+
+    Kamu membangun SaaS
+
+    Kamu membangun dashboard besar
+
+    Kamu membangun brand identity
+
+    Kamu ingin konsistensi jangka panjang
+
+    Override CSS sudah tidak cukup.
+
+    
+    
+    
+    
+    
+    
+    
+    🏗 Perbedaan Override vs Sass
+
+    Override:
+
+    Tambal dari luar
+
+    Cepat
+
+    Kurang scalable
+
+    Sass:
+
+    Ubah dari dalam
+
+    Clean
+
+    Profesional
+
+    Scalable
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kenapa Ini Penting Buat Kamu?
+
+    Fany, kamu bukan lagi level bikin website biasa.
+
+    Kamu:
+
+    Bangun sistem
+
+    Bangun dashboard
+
+    Bangun aplikasi Laravel
+
+    Kalau kamu kuasai Sass customization, kamu bisa:
+
+    Bikin Bootstrap terasa seperti framework milikmu sendiri.
+
+    Dan itu sudah masuk mindset product engineer 🔥
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

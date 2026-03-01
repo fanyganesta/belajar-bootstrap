@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+<pre>
+    3️⃣ Custom Build
+
+    (Remove Unused Component + Optimize Size)
+
+    Ini sudah masuk ke area:
+
+    
+    
+    
+    
+    
+    
+    
+    ⚙️ Performance engineering + production mindset.
+
+    Karena jujur ya…
+
+    File Bootstrap default itu BESAR.
+    Padahal dalam project nyata, kamu tidak pakai semuanya.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Perlu Custom Build?
+
+    Bootstrap default include:
+
+    Grid
+
+    Buttons
+
+    Cards
+
+    Forms
+
+    Navbar
+
+    Modal
+
+    Dropdown
+
+    Tooltip
+
+    Popover
+
+    Carousel
+
+    Toast
+
+    dll…
+
+    Padahal mungkin project kamu cuma pakai:
+
+    Grid
+
+    Button
+
+    Form
+
+    Card
+
+    Sisanya?
+    Tidak kepakai tapi tetap ikut di file CSS.
+
+    Itu artinya:
+
+    User download CSS yang tidak perlu.
+
+    Dan itu mempengaruhi:
+
+    Speed
+
+    Lighthouse score
+
+    SEO
+
+    UX mobile
+
+    
+    
+    
+    
+    
+    
+    
+    🔴 A. Remove Unused Component (Selective Import)
+
+    Kalau pakai Sass, kamu bisa import sebagian saja.
+
+    Contoh:
+
+    // Core
+    @import "bootstrap/scss/functions";
+    @import "bootstrap/scss/variables";
+    @import "bootstrap/scss/mixins";
+
+    // Layout
+    @import "bootstrap/scss/root";
+    @import "bootstrap/scss/reboot";
+    @import "bootstrap/scss/grid";
+
+    // Components (pilih yang dipakai saja)
+    @import "bootstrap/scss/buttons";
+    @import "bootstrap/scss/forms";
+    @import "bootstrap/scss/card";
+    @import "bootstrap/scss/navbar";
+
+    // Utilities
+    @import "bootstrap/scss/utilities";
+
+    Tidak import:
+
+    carousel
+
+    tooltip
+
+    popover
+
+    modal
+
+    dll
+
+    Hasilnya?
+
+    File CSS jauh lebih kecil.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Kenapa Ini Powerful?
+
+    Karena kamu sekarang:
+
+    Mengontrol apa yang masuk ke sistem.
+
+    Bukan cuma pakai semuanya.
+
+    Ini sudah mindset backend engineer:
+
+    Import yang perlu saja
+
+    Hindari bloat
+
+    
+    
+    
+    
+    
+    
+    
+    🟣 B. Optimize Size (Minify + Production Build)
+
+    Kalau pakai Vite / Laravel:
+
+    Production build:
+
+    npm run build
+
+    Vite akan:
+
+    Minify CSS
+
+    Remove whitespace
+
+    Compress file
+
+    File:
+
+    app.css
+
+    Bisa turun drastis ukurannya.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Level Lebih Advanced: Purge Unused CSS
+
+    Kadang masih ada class Bootstrap yang tidak dipakai.
+
+    Kalau mau lebih optimal lagi, kamu bisa pakai:
+
+    PurgeCSS
+
+    Built-in tree shaking (Vite modern setup)
+
+    Itu akan menghapus class yang tidak pernah dipakai di HTML.
+
+    Tapi ini sudah level performance optimization lanjutan.
+
+    
+    
+    
+    
+    
+    
+    
+    🟢 C. JS Optimization
+
+    Bootstrap JS juga modular.
+
+    Daripada:
+
+    import 'bootstrap';
+
+    Kamu bisa import spesifik:
+
+    import Collapse from 'bootstrap/js/dist/collapse';
+    import Dropdown from 'bootstrap/js/dist/dropdown';
+
+    Jadi tidak semua komponen JS ikut ter-load.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Professional Mindset
+
+    Project kecil → pakai full Bootstrap tidak masalah.
+
+    Project besar / SaaS / Production app:
+
+    ✔ Selective import
+    ✔ Custom theme via Sass
+    ✔ Minify production
+    ✔ Optimize JS
+
+    Ini yang bikin web kamu terasa cepat dan ringan.
+
+    
+    
+    
+    
+    
+    
+    
+    📊 Perbandingan Level
+
+    Level 1 – CDN
+    Cepat, tapi berat & tidak fleksibel
+
+    Level 2 – Sass
+    Bisa ubah design system
+
+    Level 3 – Custom Build
+    Optimized, ringan, scalable
+
+    Kamu sekarang sudah sampai level 3 🚀
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kenapa Ini Penting Buat Kamu, Fany?
+
+    Karena kamu bukan cuma bikin landing page.
+
+    Kamu:
+
+    Bangun dashboard
+
+    Bangun sistem Laravel
+
+    Bangun aplikasi jangka panjang
+
+    Custom build bikin:
+
+    ✔ Project lebih profesional
+    ✔ Loading lebih cepat
+    ✔ Struktur lebih bersih
+    ✔ Mudah maintain jangka panjang
+
+    Dan ini selaras dengan goal kamu:
+
+    Jadi developer yang structured & strategic.
+
+    
+    
+    
+    
+    
+    
+    
+    🔥 Sekarang kamu sudah menguasai:
+
+    Grid system
+
+    Utility
+
+    Component
+
+    Responsive thinking
+
+    Advanced form
+
+    Customization
+
+    Sass engineering
+
+    Performance optimization
+
+    Kalau kamu mau…
+
+    Kita bisa lanjut ke level berikutnya:
+
+    👉 🧠 Mini Project: Build Dashboard Admin dari Nol
+    (semua konsep Bootstrap kita gabungkan jadi satu project nyata)
+
+    Atau kamu mau masuk ke:
+    👉 🎨 UI Architecture & Design System Thinking level lanjut?
+
+    Pilih arah naik levelnya bro 🚀
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
