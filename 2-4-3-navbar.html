@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+<pre>
+    3️⃣ NAVBAR (Navigasi Utama Website)
+    🧠 Apa Itu Navbar?
+
+    Navbar = menu navigasi utama yang biasanya ada di:
+
+    Paling atas website
+
+    Kadang di samping (sidebar)
+
+    Kadang fixed (selalu ikut saat scroll)
+
+    Navbar itu seperti:
+
+    "Peta jalan" supaya user tahu mau ke mana.
+
+    Tanpa navbar → website terasa bingung.
+
+    
+    
+    
+    
+    
+    
+    
+    📦 Struktur Dasar Navbar
+
+    Versi paling sederhana:
+
+    &lt;nav class="navbar navbar-expand-lg navbar-light bg-light">
+    &lt;div class="container">
+        &lt;a class="navbar-brand" href="#">Brand&lt;/a>
+    &lt;/div>
+    &lt;/nav>
+
+    
+    
+    
+    
+    
+    
+    
+    🔎 Penjelasan Class
+    Class	Fungsi
+    navbar	Mengaktifkan style navbar
+    navbar-expand-lg	Expand di layar besar
+    navbar-light	Warna teks cocok untuk background terang
+    bg-light	Background warna terang
+    
+    
+    
+    
+    
+    
+    
+    🏗 Struktur Navbar Lengkap
+
+    Ini versi real-world:
+
+    &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    &lt;div class="container">
+        
+        &lt;a class="navbar-brand" href="#">MyWebsite&lt;/a>
+
+        &lt;button class="navbar-toggler" 
+                type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#navbarNav">
+        &lt;span class="navbar-toggler-icon">&lt;/span>
+        &lt;/button>
+
+        &lt;div class="collapse navbar-collapse" id="navbarNav">
+        &lt;ul class="navbar-nav ms-auto">
+            &lt;li class="nav-item">
+            &lt;a class="nav-link active" href="#">Home&lt;/a>
+            &lt;/li>
+            &lt;li class="nav-item">
+            &lt;a class="nav-link" href="#">About&lt;/a>
+            &lt;/li>
+            &lt;li class="nav-item">
+            &lt;a class="nav-link" href="#">Contact&lt;/a>
+            &lt;/li>
+        &lt;/ul>
+        &lt;/div>
+
+    &lt;/div>
+    &lt;/nav>
+
+    
+    
+    
+    
+    
+    
+    
+    🧩 Bagian-bagian Navbar
+    1️⃣ navbar-brand
+
+    Biasanya:
+
+    Logo
+
+    Nama brand
+
+    Contoh:
+
+    &lt;a class="navbar-brand" href="#">Study Selling&lt;/a>
+
+
+    Kalau kamu bikin brand seperti Study Selling atau Dias, bagian ini penting banget.
+
+    
+    
+    
+    
+    
+    
+    
+    2️⃣ navbar-nav
+
+    Wadah menu navigasi.
+
+    Di dalamnya ada:
+
+    nav-item
+
+    nav-link
+
+    
+    
+    
+    
+    
+    
+    
+    3️⃣ navbar-toggler
+
+    Ini tombol hamburger ☰ saat layar kecil.
+
+    Bootstrap otomatis bikin navbar jadi mobile-friendly.
+
+    
+    
+    
+    
+    
+    
+    
+    📱 Kenapa Ada navbar-expand-lg?
+
+    Ini bagian penting.
+
+    Class	Artinya
+    navbar-expand-sm	Expand mulai layar small
+    navbar-expand-md	Expand mulai medium
+    navbar-expand-lg	Expand mulai large
+    navbar-expand-xl	Expand mulai extra large
+
+    Artinya:
+
+    Kalau pakai:
+
+    navbar-expand-lg
+
+
+    👉 Di layar kecil → menu jadi collapse
+    👉 Di layar besar → menu tampil horizontal
+
+    
+    
+    
+    
+    
+    
+    
+    🎨 Warna Navbar
+    Versi Gelap
+    navbar-dark bg-dark
+
+    Versi Terang
+    navbar-light bg-light
+
+    Warna Custom
+    navbar-dark bg-primary
+
+    
+    
+    
+    
+    
+    
+    
+    📌 Navbar Fixed (Menempel di Atas)
+    &lt;nav class="navbar fixed-top navbar-dark bg-dark">
+
+
+    Atau:
+
+    sticky-top
+
+
+    Perbedaan:
+
+    Class	Perilaku
+    fixed-top	Selalu di atas
+    sticky-top	Menempel saat discroll
+    
+    
+    
+    
+    
+    
+    
+    🧠 Navbar dalam Dunia Nyata
+
+    Semua website besar pakai navbar, misalnya:
+
+    YouTube
+
+    GitHub
+
+    Instagram
+
+    Karena:
+
+    Navbar = Identitas + Navigasi + Akses cepat
+
+    
+    
+    
+    
+    
+    
+    
+    🏗 Navbar + Login (Contoh Dashboard)
+
+    Kalau nanti kamu bikin dashboard Laravel:
+
+    &lt;ul class="navbar-nav ms-auto">
+    &lt;li class="nav-item">
+        &lt;a class="nav-link" href="#">Dashboard&lt;/a>
+    &lt;/li>
+    &lt;li class="nav-item">
+        &lt;a class="nav-link" href="#">Logout&lt;/a>
+    &lt;/li>
+    &lt;/ul>
+
+
+    Biasanya:
+
+    Menu kiri = navigasi
+
+    Menu kanan = user profile
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Filosofi Navbar (Yang Jarang Dibahas)
+
+    Navbar harus:
+
+    ✅ Simpel
+    ✅ Tidak terlalu banyak menu
+    ✅ Jelas
+    ✅ Responsif
+    ✅ Konsisten
+
+    Kalau terlalu ramai → user bingung.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kesimpulan
+
+    Navbar adalah:
+
+    Tulang punggung navigasi
+
+    Komponen wajib semua website
+
+    Otomatis responsif dengan Bootstrap
+
+    Bisa dikombinasikan dengan dropdown, search, dll
+</pre>
+
+
+
+<br> <br>
+
+<hr>
+
+<br> <br>
+
+
+
+<pre>
+    ADDITIONAL1:
+    QUESTION: apa itu ms-auto pada bootstrap?
+
+    ANSWER:
+    Dalam Bootstrap (versi 4 dan 5), `ms-auto` adalah class utility yang sangat berguna untuk mengatur tata letak elemen. Singkatnya, `ms-auto` berfungsi untuk memberikan margin kiri otomatis pada sebuah elemen di dalam container Flexbox.
+
+    Berikut penjelasan detailnya:
+
+    ### 1. Arti Nama `ms-auto`
+
+    * `m`: Margin.
+    * `s`: *Start* (artinya sisi kiri pada sistem penulisan LTR/Left-to-Right seperti Indonesia).
+    * `auto`: Otomatis.
+
+    > Catatan Penting: Di Bootstrap 4, class ini bernama `ml-auto` (*Margin Left*). Sejak Bootstrap 5, diganti menjadi `ms-auto` agar lebih ramah untuk sistem penulisan yang dibaca dari kanan ke kiri (RTL).
+
+    ---
+
+    ### 2. Fungsi Utama: Menolak Elemen ke Kanan
+
+    Saat kamu menggunakan Flexbox (misalnya pada Navbar atau baris Flex), memberikan `ms-auto` pada salah satu elemen akan menyebabkan elemen tersebut mendorong dirinya sejauh mungkin ke sisi kanan, menghabiskan semua sisa ruang yang ada di sebelah kirinya.
+
+    ### 3. Contoh Penggunaan yang Paling Umum
+
+    Paling sering class ini dipakai di Navbar. Misalnya, kamu ingin logo ada di kiri, tapi menu navigasi atau tombol "Login" ada di pojok kanan.
+
+    ```html
+    &lt;nav class="navbar navbar-expand-lg navbar-light bg-light">
+    &lt;div class="container-fluid">
+        &lt;a class="navbar-brand" href="#">Logo&lt;/a>
+        
+        &lt;div class="collapse navbar-collapse">
+        &lt;ul class="navbar-nav ms-auto">
+            &lt;li class="nav-item">
+            &lt;a class="nav-link" href="#">Home&lt;/a>
+            &lt;/li>
+            &lt;li class="nav-item">
+            &lt;a class="nav-link" href="#">Login&lt;/a>
+            &lt;/li>
+        &lt;/ul>
+        &lt;/div>
+    &lt;/div>
+    &lt;/nav>
+
+    ```
+
+    ---
+
+    ### 4. Perbedaan `ms-auto` dan `me-auto`
+
+    * `ms-auto` (Margin Start Auto): Memberi jarak di kiri, sehingga elemen terdorong ke kanan.
+    * `me-auto` (Margin End Auto): Memberi jarak di kanan, sehingga elemen terdorong ke kiri.
+
+    ---
+
+    ### Kenapa Pakai `ms-auto` Lebih Baik daripada `float-end`?
+
+    Karena Bootstrap sekarang berbasis Flexbox, menggunakan margin otomatis jauh lebih stabil dan fleksibel daripada teknik `float` lama. `ms-auto` akan bekerja dengan sempurna di dalam elemen yang memiliki `display: flex`.
+
+    Tips Pro:
+    Kalau kamu sedang mengerjakan dashboard yang tadi, dan ingin tombol "Logout" atau profil user berada di pojok kanan atas sementara menu lainnya di kiri, cukup tambahkan class `ms-auto` pada elemen profil tersebut.
+
+    Sudah paham bedanya `ms` (Start) dan `me` (End) di Bootstrap terbaru, bro? Mau saya buatkan contoh cara bikin footer yang link-nya rapi di kanan pakai class ini?
+
+
+
+
+
+    ADDITIONAL 2
+    QUESTION: apakah ada cara agar navbar bisa muncul dari samping?
+
+    ANSWER: Ada banget, bro! Di dunia web design, menu yang muncul dari samping itu biasanya disebut Offcanvas.
+
+    Bootstrap sudah menyediakan fitur ini secara bawaan, jadi kamu tidak perlu pusing bikin animasi CSS dari nol. Menu ini akan "tersembunyi" di luar layar dan baru meluncur masuk saat tombol di-klik.
+    
+    Berikut adalah cara membuatnya menggunakan Bootstrap 5:
+    
+    ### 1. Struktur HTML Offcanvas
+    
+    Kamu butuh dua bagian: Tombol Pemicu dan Container Menu itu sendiri.
+    
+    ```html
+    &lt;button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+      Buka Menu
+    &lt;/button>
+    
+    &lt;div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      &lt;div class="offcanvas-header">
+        &lt;h5 class="offcanvas-id" id="offcanvasNavbarLabel">Menu Utama&lt;/h5>
+        &lt;button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close">&lt;/button>
+      &lt;/div>
+      &lt;div class="offcanvas-body">
+        &lt;ul class="navbar-nav">
+          &lt;li class="nav-item">&lt;a class="nav-link" href="#">Dashboard&lt;/a>&lt;/li>
+          &lt;li class="nav-item">&lt;a class="nav-link" href="#">Stock Analysis&lt;/a>&lt;/li>
+          &lt;li class="nav-item">&lt;a class="nav-link" href="#">Portfolio&lt;/a>&lt;/li>
+        &lt;/ul>
+        &lt;div class="mt-auto">
+          &lt;a href="#" class="btn btn-danger w-100">Logout&lt;/a>
+        &lt;/div>
+      &lt;/div>
+    &lt;/div>
+    
+    ```
+    
+    ---
+    
+    ### 2. Penjelasan Class Kunci
+    
+    Agar kamu bisa modifikasi arah munculnya, perhatikan class di div utamanya:
+    
+    * `offcanvas-start`: Menu muncul dari kiri (sisi *start*).
+    * `offcanvas-end`: Menu muncul dari kanan (sisi *end*).
+    * `offcanvas-top` / `offcanvas-bottom`: Kalau kamu mau eksperimen muncul dari atas atau bawah.
+    
+    ---
+    
+    ### 3. Trik "Sidebar" Statis (Selalu Muncul di Desktop)
+    
+    Kalau kamu mau menu itu jadi Sidebar tetap di layar besar (Desktop) tapi jadi Tombol Klik di layar kecil (Mobile), kamu bisa pakai class responsif:
+    
+    ```html
+    &lt;div class="offcanvas-lg offcanvas-start" ...>
+    
+    ```
+    
+    Dengan class `-lg`, di layar laptop menu ini akan terlihat seperti sidebar biasa yang tidak bisa ditutup, tapi di HP dia akan otomatis sembunyi dan butuh tombol untuk membukanya.
+    
+    ---
+    
+    ### Kenapa Pakai Cara Ini?
+    
+    1. Hemat Ruang: Sangat cocok untuk dashboard saham yang datanya padat (seperti tabel yang kamu buat tadi), karena menu tidak memakan tempat di layar utama HP.
+    2. User Friendly: User HP sudah sangat terbiasa dengan ikon "hamburger" yang memunculkan menu dari samping.
+    
+    Tips Pro:
+    Jangan lupa tambahkan sedikit CSS jika ingin warna sidebar-nya senada dengan tema *dark mode* tabel stock market kamu:
+    
+    ```css
+    .offcanvas {
+        background-color: #1a1a1a;
+        color: white;
+    }
+    .offcanvas .nav-link {
+        color: #00a8ff;
+    }
+    
+    ```
+    
+    Gimana, mau saya bantu rapihin kodenya supaya tombol pemicunya ada di dalam Navbar bagian atas?
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
