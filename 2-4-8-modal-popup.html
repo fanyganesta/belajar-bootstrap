@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+<pre>
+    🪟 8️⃣ MODAL (Popup Dialog)
+    🧠 Apa Itu Modal?
+
+    Modal = jendela popup yang muncul di atas halaman.
+
+    Biasanya dipakai untuk:
+
+    Konfirmasi delete
+
+    Form tambah data
+
+    Detail informasi
+
+    Preview gambar
+
+    Login popup
+
+    Kalau dianalogikan:
+
+    Modal itu seperti “jendela kecil” yang muncul tanpa pindah halaman.
+
+    
+    
+    
+    
+    
+    
+    
+    📦 Struktur Dasar Modal
+
+    Modal terdiri dari 2 bagian besar:
+
+    Tombol pemicu
+
+    Struktur modalnya
+
+    
+    
+    
+    
+    
+    
+    
+    🔘 Tombol Pemicu
+    &lt;button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    Buka Modal
+    &lt;/button>
+
+    data-bs-toggle="modal" → aktifkan modal
+    data-bs-target="#exampleModal" → target ID modal
+
+    
+    
+    
+    
+    
+    
+    
+    🪟 Struktur Modal
+    &lt;div class="modal fade" id="exampleModal">
+    &lt;div class="modal-dialog">
+        &lt;div class="modal-content">
+        
+        &lt;div class="modal-header">
+            &lt;h5 class="modal-title">Judul Modal&lt;/h5>
+            &lt;button type="button" class="btn-close" data-bs-dismiss="modal">&lt;/button>
+        &lt;/div>
+
+        &lt;div class="modal-body">
+            Isi konten modal di sini
+        &lt;/div>
+
+        &lt;div class="modal-footer">
+            &lt;button class="btn btn-secondary" data-bs-dismiss="modal">Close&lt;/button>
+            &lt;button class="btn btn-primary">Save&lt;/button>
+        &lt;/div>
+
+        &lt;/div>
+    &lt;/div>
+    &lt;/div>
+    
+    
+    
+    
+    
+    
+    
+    🧱 Struktur Modal Dijelaskan
+    Class	Fungsi
+    modal	Wadah utama
+    modal-dialog	Ukuran popup
+    modal-content	Isi kotak
+    modal-header	Bagian atas
+    modal-body	Isi utama
+    modal-footer	Tombol bawah
+    btn-close	Tombol X
+    
+    
+    
+    
+    
+    
+    
+    📏 Ukuran Modal
+
+    Bisa diubah dengan class di modal-dialog:
+
+    &lt;div class="modal-dialog modal-lg">
+
+    Ukuran tersedia:
+
+    modal-sm
+
+    modal-lg
+
+    modal-xl
+
+    
+    
+    
+    
+    
+    
+    
+    📜 Modal Scroll
+
+    Kalau isi panjang:
+
+    &lt;div class="modal-dialog modal-dialog-scrollable">
+    
+    
+    
+    
+    
+    
+    
+        📌 Modal untuk Konfirmasi Delete (Real Case Dashboard)
+
+    Contoh:
+
+    &lt;button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+    Delete
+    &lt;/button>
+
+    Isi modal:
+
+    &lt;div class="modal-body">
+    Yakin ingin menghapus data ini?
+    &lt;/div>
+
+    🔥 Ini jauh lebih profesional dibanding langsung hapus.
+
+    
+    
+    
+    
+    
+    
+    
+    📝 Modal + Form (Sangat Sering Dipakai)
+
+    Contoh tambah data tanpa pindah halaman:
+
+    &lt;div class="modal-body">
+    &lt;form>
+        &lt;input class="form-control mb-3" placeholder="Nama">
+        &lt;button class="btn btn-primary">Simpan&lt;/button>
+    &lt;/form>
+    &lt;/div>
+    
+    
+    
+    
+    
+    
+    
+    ⚙️ Modal Butuh JavaScript
+
+    Modal bekerja karena Bootstrap punya JS bawaan.
+
+    Kalau pakai CDN, pastikan sudah include:
+
+    &lt;script src="bootstrap.bundle.min.js">&lt;/script>
+
+    Kalau tidak → modal tidak akan muncul.
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Modal vs Alert
+    Alert	Modal
+    Ringan	Lebih serius
+    Hanya info	Bisa interaksi
+    Tidak ganggu	Menghentikan fokus user
+    
+    
+    
+    
+    
+    
+    
+    🌍 Website Besar Pakai Modal
+
+    Contoh:
+
+    Instagram → Preview foto
+
+    GitHub → Create repo
+
+    Shopee → Konfirmasi checkout
+
+    Karena modal:
+
+    ✅ Interaktif
+    ✅ Tidak pindah halaman
+    ✅ UX lebih modern
+
+    
+    
+    
+    
+    
+    
+    
+    🧠 Filosofi Modal (Yang Jarang Dibahas)
+
+    Modal itu powerful, tapi:
+
+    ❌ Jangan terlalu sering
+    ❌ Jangan terlalu banyak isi
+    ❌ Jangan jadikan pengganti halaman utama
+
+    Gunakan modal untuk:
+
+    ✔️ Konfirmasi
+    ✔️ Form kecil
+    ✔️ Detail cepat
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kesimpulan
+
+    Modal adalah:
+
+    Popup interaktif
+
+    Cocok untuk konfirmasi & form kecil
+
+    Butuh JS Bootstrap
+
+    Meningkatkan UX
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

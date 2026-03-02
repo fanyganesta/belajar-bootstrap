@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Laravel</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="container">
+        <aside id="aside">
+
+        </aside>
+        <main>
+            <header>
+                
+            </header>
+
+            <div class="content">
+<pre>
+    📝 6️⃣ FORM (Input, Select, Checkbox, Validation)
+    🧠 Kenapa Form Itu Penting?
+
+    Form = tempat user mengirim data ke sistem.
+
+    Contoh:
+
+    Login
+
+    Register
+
+    Tambah produk
+
+    Edit profile
+
+    Checkout
+
+    Upload file
+
+    Kalau kamu bikin Laravel dashboard,
+    80% interaksi user itu lewat form.
+
+    
+    
+    
+    
+    
+    
+    
+    🧱 Struktur Dasar Form Bootstrap
+    &lt;form>
+    &lt;div class="mb-3">
+        &lt;label class="form-label">Email&lt;/label>
+        &lt;input type="email" class="form-control">
+    &lt;/div>
+
+    &lt;div class="mb-3">
+        &lt;label class="form-label">Password&lt;/label>
+        &lt;input type="password" class="form-control">
+    &lt;/div>
+
+    &lt;button type="submit" class="btn btn-primary">
+        Login
+    &lt;/button>
+    &lt;/form>
+    
+    
+    
+    
+    
+    
+    
+    🔎 Penjelasan Class Penting
+    Class	Fungsi
+    form-control	Styling input
+    form-label	Styling label
+    mb-3	Jarak bawah
+    btn	Tombol
+    
+    
+    
+    
+    
+    
+    
+    📥 1️⃣ Input Text
+    &lt;input type="text" class="form-control" placeholder="Masukkan nama">
+
+    form-control → membuat input jadi full width dan rapi.
+
+    
+    
+    
+    
+    
+    
+    
+    📌 2️⃣ Select Dropdown
+    &lt;select class="form-select">
+    &lt;option>Pilih role&lt;/option>
+    &lt;option>Admin&lt;/option>
+    &lt;option>User&lt;/option>
+    &lt;/select>
+
+    Perhatikan:
+
+    Input pakai form-control
+
+    Select pakai form-select
+
+    
+    
+    
+    
+    
+    
+    
+    ☑ 3️⃣ Checkbox
+    &lt;div class="form-check">
+    &lt;input class="form-check-input" type="checkbox">
+    &lt;label class="form-check-label">
+        Saya setuju
+    &lt;/label>
+    &lt;/div>
+    
+    
+    
+    
+    
+    
+    
+    🔘 4️⃣ Radio Button
+    &lt;div class="form-check">
+    &lt;input class="form-check-input" type="radio" name="gender">
+    &lt;label class="form-check-label">
+        Laki-laki
+    &lt;/label>
+    &lt;/div>
+    
+    
+    
+    
+    
+    
+    
+    📤 5️⃣ File Upload
+    &lt;input type="file" class="form-control">
+    
+    
+    
+    
+    
+    
+    
+    📏 6️⃣ Ukuran Input
+
+    Lebih kecil:
+
+    &lt;input class="form-control form-control-sm">
+
+    Lebih besar:
+
+    &lt;input class="form-control form-control-lg">
+    
+    
+    
+    
+    
+    
+    
+    ❌ 7️⃣ Validation (Error Handling)
+
+    Ini penting banget.
+
+    Contoh error:
+
+    &lt;input type="text" class="form-control is-invalid">
+    &lt;div class="invalid-feedback">
+    Nama wajib diisi
+    &lt;/div>
+
+    Untuk sukses:
+
+    &lt;input type="text" class="form-control is-valid">
+    &lt;div class="valid-feedback">
+    Sudah benar
+    &lt;/div>
+    
+    
+    
+    
+    
+    
+    
+    🔥 Ini yang sering dipakai di Laravel
+    &lt;input type="text" 
+        class="form-control @error('name') is-invalid @enderror"
+        name="name">
+
+    @error('name')
+    &lt;div class="invalid-feedback">
+        {{ $message }}
+    &lt;/div>
+    @enderror
+
+    Ini kombinasi Bootstrap + Laravel Validation 🔥
+
+    
+    
+    
+    
+    
+    
+    
+    📐 8️⃣ Form dengan Grid
+
+    Contoh 2 kolom:
+
+    &lt;div class="row">
+    &lt;div class="col-md-6">
+        &lt;input class="form-control">
+    &lt;/div>
+    &lt;div class="col-md-6">
+        &lt;input class="form-control">
+    &lt;/div>
+    &lt;/div>
+    
+    
+    
+    
+    
+    
+    
+    🧠 Filosofi Form yang Baik
+
+    Form yang baik itu:
+
+    ✅ Tidak terlalu panjang
+    ✅ Label jelas
+    ✅ Ada validasi
+    ✅ Error jelas
+    ✅ Tombol jelas
+
+    Jangan bikin form:
+
+    ❌ Terlalu padat
+    ❌ Tanpa jarak
+    ❌ Tanpa feedback
+
+    
+    
+    
+    
+    
+    
+    
+    🌍 Website Besar dan Form
+
+    Semua web besar hidup dari form:
+
+    Facebook → Form login
+
+    Shopee → Checkout form
+
+    GitHub → Repository creation form
+
+    Tanpa form → web cuma brosur.
+
+    
+    
+    
+    
+    
+    
+    
+    🎯 Kesimpulan
+
+    Form adalah:
+
+    Jantung interaksi user
+
+    Sangat penting di Laravel
+
+    Harus dikombinasikan dengan validation
+
+    Harus clean dan rapi
+</pre>
+            </div>
+        </main>
+    </div>
+    <script>
+        fetch('layout/aside.html').then( response => response.text()).then( data => {
+            document.getElementById('aside').innerHTML = data;
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('aside a');
+
+            links.forEach(link => {
+                if(currentPage == 'index.html'){
+                    document.getElementById('1-1-php-dasar').classList.add('active');
+                } else if(link.getAttribute('href') == currentPage){
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
